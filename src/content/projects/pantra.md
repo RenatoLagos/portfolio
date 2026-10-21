@@ -1,41 +1,37 @@
 ---
 id: pantra
-title: "Pantra — Multilingual AI Assistant for Dental Clinics"
-summary: "Production WhatsApp AI assistant for Berlin dental clinics. FastAPI backend (PostgreSQL, Redis, Celery) with Anthropic LLM and prompt engineering for human-tone DE/EN conversations — booking, reminders, and human handoff."
+title: "Pantra — WhatsApp Booking Agent for Dental Clinics"
+summary: "Pre-launch WhatsApp booking agent for dental clinics, demoed to clinics. Built end to end as sole engineer on FastAPI, PostgreSQL, Redis and Celery. A Haiku classifier routes each message and a Sonnet tool-use loop, capped at 5 turns, calls 10 backend-validated tools, with human handoff. Postgres advisory locks prevent double booking; reminders are idempotent and timezone-correct."
 stack:
   - Python
   - FastAPI
   - PostgreSQL
   - Redis
   - Celery
-  - Anthropic API
-  - WhatsApp Business API
-  - LLM Prompt Engineering
-  - Async Pipelines
+  - Anthropic Claude
+  - WhatsApp Cloud API
 images:
   - /projects/pantra.webp
 cover: /projects/pantra.webp
 show: true
-order: 2
-date: 2026-04-01
+order: 1
+date: 2025-01-01
+period: "2025 — present"
 client: "Pantra (Berlin)"
-role: "Backend / AI Engineer"
-status: live
+role: "Founder, sole engineer"
+status: pre-launch
 accent: magenta
-links:
-  source: "https://github.com/RenatoLagos/Pantra"
+links: {}
 ---
 
-## Pantra — Multilingual AI Assistant for Dental Clinics
+## Pantra — WhatsApp Booking Agent for Dental Clinics
 
-Built the FastAPI backend (PostgreSQL + Redis + Celery) for a WhatsApp AI assistant serving real Berlin dental clinics. Anthropic LLM with prompt engineering tuned for **human-tone DE/EN conversations** — booking, reminders, and human handoff when the agent's confidence drops.
+Pre-launch and demoed to clinics. Built end to end as sole engineer: niche selection, MVP scoping (WhatsApp only, Telegram/email handoff, no admin dashboard) and the backend.
 
 ### Architecture
-- **FastAPI** core handling WhatsApp Business API webhooks
-- **Anthropic LLM** with prompt schemas per intent (booking, reschedule, FAQ, handoff)
-- **Celery + Redis** async pipelines for low-latency responses at scale
-- **PostgreSQL** for session state, conversation memory, clinic-specific tuning
-- **Human handoff** path so reception teams stay in the loop
-
-### Why it matters
-Healthcare-adjacent AI deployment in the EU is a regulatory minefield. Pantra ships into real clinics with multilingual coverage and a handoff escape valve — proving that LLM agents can sit inside a real operational workflow without being a chatbot toy.
+- **FastAPI, PostgreSQL, Redis, Celery** backend
+- **Haiku classifier** routes each message; a **Sonnet tool-use loop**, capped at 5 turns, handles requests
+- **10 typed tools** validated and executed by the backend, so the model never touches the database
+- **Postgres advisory locks** prevent double booking
+- **Idempotent, timezone-correct reminders** on Celery
+- **Human handoff** for cases the agent cannot answer

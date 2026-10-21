@@ -12,6 +12,9 @@ interface Props {
 }
 
 const { title, description, activePath = Astro.url.pathname } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/og-image.png", Astro.site).href;
 ---
 
 <!doctype html>
@@ -19,16 +22,14 @@ const { title, description, activePath = Astro.url.pathname } = Astro.props;
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" type="image/svg+xml" href="/R.png?v=2" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="canonical" href={canonical} />
         <meta name="generator" content={Astro.generator} />
         <meta name="description" content={description} />
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-        />
-        <meta
-            name="keywords"
-            content="renato lagos, backend engineer, python, ai engineering, llm agents, claude code, anthropic, openai, django, fastapi, postgresql, aws, docker, berlin"
         />
 
         <meta name="color-scheme" content="dark only" />
@@ -37,12 +38,16 @@ const { title, description, activePath = Astro.url.pathname } = Astro.props;
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Renato Lagos, Product Engineer in Berlin" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta property="twitter:domain" content="renatolagos.com" />
-        <meta property="twitter:url" content="https://renatolagos.com" />
+        <meta name="twitter:image" content={ogImage} />
         <title>{title}</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />

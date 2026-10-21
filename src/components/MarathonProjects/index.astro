@@ -22,6 +22,8 @@ const sorted = all.sort((a, b) => {
     return b.data.date.getTime() - a.data.date.getTime();
 });
 
+const MAX_BADGES = 4;
+
 const items = typeof limit === "number" ? sorted.slice(0, limit) : sorted;
 
 const allStacks = Array.from(
@@ -29,10 +31,6 @@ const allStacks = Array.from(
 ).sort();
 
 const totalProjects = items.length;
-const lastUpdated = items.length > 0
-    ? items.map(p => p.data.date.getTime()).sort((a,b) => b - a)[0]
-    : Date.now();
-const lastUpdatedISO = new Date(lastUpdated).toISOString().slice(0, 10);
 ---
 
 <section class="m-section m-projects m-tagged" data-tag={sectionId}>
@@ -40,13 +38,11 @@ const lastUpdatedISO = new Date(lastUpdated).toISOString().slice(0, 10);
         <div class="m-meta-strip">
             <span>// SECTION 03 · WORK</span>
             <span>COUNT::{String(totalProjects).padStart(3, '0')}</span>
-            <span>LAST SYNC · {lastUpdatedISO}</span>
-            <span>SRC::GITHUB+LOCAL</span>
         </div>
 
         <div class="m-section-header">
             <h2 class="m-section-title">{title}</h2>
-            <span class="m-mono" style="font-size: 10px;">ID::WRK-INDEX</span>
+            <span class="m-mono m-id">ID::WRK-INDEX</span>
         </div>
 
         {showFilters && allStacks.length > 0 && (
@@ -112,21 +108,24 @@ const lastUpdatedISO = new Date(lastUpdated).toISOString().slice(0, 10);
                                         <span class="m-mono m-project-meta-val">{p.role}</span>
                                     </div>
                                 )}
-                                <div class="m-project-meta-row">
-                                    <span class="m-label">DATE</span>
-                                    <span class="m-mono m-project-meta-val">{p.date.toISOString().slice(0, 10)}</span>
-                                </div>
+                                {p.period && (
+                                    <div class="m-project-meta-row">
+                                        <span class="m-label">PERIOD</span>
+                                        <span class="m-mono m-project-meta-val">{p.period}</span>
+                                    </div>
+                                )}
                             </div>
 
                             {p.stack.length > 0 && (
                                 <div class="m-project-stack">
                                     <div class="m-label">STACK</div>
                                     <div class="m-badge-row">
-                                        {p.stack.map((s, i) => {
-                                            const colors = ["teal", "cyan", "lime", "green", "magenta", "orange"];
-                                            const c = colors[i % colors.length];
-                                            return <span class={`m-badge m-badge-${c}`}>{s}</span>;
-                                        })}
+                                        {p.stack.slice(0, MAX_BADGES).map((s) => (
+                                            <span class="m-badge">{s}</span>
+                                        ))}
+                                        {p.stack.length > MAX_BADGES && (
+                                            <span class="m-badge m-badge-more">+{p.stack.length - MAX_BADGES}</span>
+                                        )}
                                     </div>
                                 </div>
                             )}
@@ -225,7 +224,7 @@ const lastUpdatedISO = new Date(lastUpdated).toISOString().slice(0, 10);
         position: absolute;
         bottom: 8px;
         right: 12px;
-        font-size: 9px;
+        font-size: 12px;
         color: var(--text-3);
         background: rgba(5, 6, 7, 0.7);
         padding: 2px 6px;
@@ -247,7 +246,7 @@ const lastUpdatedISO = new Date(lastUpdated).toISOString().slice(0, 10);
     }
 
     .m-project-summary {
-        font-size: 13px;
+        font-size: 15px;
         color: var(--text-1);
     }
 
@@ -267,7 +266,7 @@ const lastUpdatedISO = new Date(lastUpdated).toISOString().slice(0, 10);
     }
 
     .m-project-meta-val {
-        font-size: 11px;
+        font-size: 12px;
         color: var(--text-1);
     }
 

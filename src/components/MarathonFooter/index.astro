@@ -28,6 +28,11 @@ const buildId = (new Date().toISOString().slice(0, 10)).replace(/-/g, "");
                 class="m-mono m-footer-link"
                 href="mailto:renato.lagos.a@gmail.com"
             >EMAIL</a>
+            <a
+                class="m-mono m-footer-link"
+                href="/Renato_Lagos_CV.pdf"
+                download="Renato_Lagos_CV.pdf"
+            >CV</a>
         </div>
     </div>
 </footer>
@@ -55,7 +60,10 @@ const buildId = (new Date().toISOString().slice(0, 10)).replace(/-/g, "");
         gap: var(--sp-4);
     }
     .m-footer-link {
-        font-size: 11px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         color: var(--text-3);
         transition: color var(--dur-fast) var(--ease-sharp);
     }

@@ -12,10 +12,11 @@ const projects = defineCollection({
         show: z.boolean().default(true),
         order: z.number().default(999),
         date: z.coerce.date(),
+        period: z.string().optional(),
         client: z.string().default("Own Project"),
         role: z.string().optional(),
         status: z
-            .enum(["active", "archived", "wip", "live", "draft"])
+            .enum(["active", "archived", "wip", "live", "draft", "pre-launch", "delivered"])
             .default("active"),
         accent: z
             .enum([

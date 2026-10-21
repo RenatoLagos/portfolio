@@ -12,6 +12,8 @@ const links = [
     { href: "/contact", label: "Contact" },
 ];
 
+const cvHref = "/Renato_Lagos_CV.pdf";
+
 const isActive = (href: string) =>
     href === "/" ? activePath === "/" : activePath.startsWith(href);
 ---
@@ -40,6 +42,7 @@ const isActive = (href: string) =>
                 </a>
             ))
         }
+        <a href={cvHref} download="Renato_Lagos_CV.pdf">CV ↓</a>
     </div>
 </nav>
 

@@ -4,10 +4,10 @@ interface SkillBlock {
     body: string;
 }
 
-interface CommercialXP {
-    name: string;
-    years: number;
-    tier: "senior" | "mid" | "junior";
+interface EducationItem {
+    title: string;
+    institution: string;
+    period: string;
 }
 
 interface Props {
@@ -16,55 +16,46 @@ interface Props {
 
 const { showExperience = true } = Astro.props;
 
-const intro = "Backend Software Engineer based in Berlin, Germany with 4+ years building production Python systems and AI-powered products. Core stack: Django, FastAPI, PostgreSQL, AWS, Docker. I practice AI-assisted development with Claude Code across the full SDLC — design, code, tests, and reviews. Currently shipping multilingual Anthropic-powered agents for healthcare in Berlin. Work authorization in Germany.";
+const intro = "Full-stack product engineer based in Berlin, Germany, with 5+ years owning features end to end, from requirements and data model to API, UI, and deployment. Led a team of 4 engineers at a bank. Strong in React, Next.js, and TypeScript on the front end and Python, FastAPI, and PostgreSQL on the back end, shipping to AWS with Docker and CI/CD. Founder of Pantra, a pre-launch WhatsApp booking agent for dental clinics, demoed to clinics. Work authorization in Germany. Open to roles in Berlin and remote.";
 
 const skills: SkillBlock[] = [
     {
-        title: "Backend Engineering",
-        body: "Production Python services with Django REST Framework, FastAPI, Node.js/Express. PostgreSQL schemas for high-throughput workloads, async pipelines with Celery + Redis, event-driven automation handling 500K+ events/month.",
+        title: "Full-Stack Product Work",
+        body: "React, Next.js, TypeScript, and Tailwind CSS on the front end; Python, FastAPI, Django REST Framework, and Node.js on the back end. Typed REST clients used by 3 internal products.",
     },
     {
-        title: "AI Engineering & LLM Agents",
-        body: "Anthropic + OpenAI integration, prompt engineering for human-tone multilingual conversations, Claude Code / Claude Skills / Deep Agents in the SDLC. LangSmith and Harness AI Agents for evaluation and orchestration.",
+        title: "Applied AI",
+        body: "Pantra pairs a Haiku classifier with a Sonnet tool-use loop capped at 5 turns and 10 typed tools that the backend validates, so the model never touches the database.",
     },
     {
-        title: "Cloud, APIs & DevOps",
-        body: "Dockerized services on AWS (API Gateway, EC2, ALB) with GitHub Actions CI/CD — 85% faster deploys. REST + OpenAPI / Swagger contracts, integration testing, secure auth and rate limiting.",
+        title: "Cloud & DevOps",
+        body: "Dockerized services on AWS with GitHub Actions CI/CD. Migrated 3 services to containerized AWS at a bank, cutting deploys from 2 hours to 15 minutes.",
     },
     {
-        title: "Data & Orchestration",
-        body: "PostgreSQL, MySQL, Supabase. Apache Airflow + FastAPI webhook pipelines for idempotent automation, pytest + Jest practices reaching 80%+ coverage, OpenAPI documentation for cross-team integrations.",
+        title: "Data & Reliability",
+        body: "PostgreSQL, Redis, and Celery. Postgres advisory locks to prevent double booking, idempotent timezone-correct reminders, and Jest and pytest coverage raised to 75% at KPAZ.",
     },
 ];
 
-const commercialXP: CommercialXP[] = [
-    { name: "Python",     years: 4, tier: "senior" },
-    { name: "TypeScript", years: 3, tier: "senior" },
-    { name: "React",      years: 3, tier: "senior" },
-    { name: "Django",     years: 3, tier: "senior" },
-    { name: "Next.js",    years: 2, tier: "mid" },
-    { name: "FastAPI",    years: 2, tier: "mid" },
-    { name: "AWS",        years: 2, tier: "mid" },
-    { name: "PostgreSQL", years: 4, tier: "senior" },
-    { name: "Airflow",    years: 2, tier: "mid" },
-    { name: "Docker",     years: 3, tier: "senior" },
+const education: EducationItem[] = [
+    {
+        title: "B.A., Business Administration & Economics",
+        institution: "Universidad Diego Portales",
+        period: "2018 – 2021",
+    },
+    {
+        title: "Harvard CS50 Series (CS50P, CS50W, CS50AI)",
+        institution: "HarvardX / edX",
+        period: "2022 – 2023",
+    },
 ];
-
-const tierAccent: Record<CommercialXP["tier"], string> = {
-    senior: "lime",
-    mid: "teal",
-    junior: "cyan",
-};
 
 const skillBadges = [
-    "Python", "TypeScript", "JavaScript", "SQL",
-    "Django", "DRF", "FastAPI", "Node.js / Express",
-    "Claude Code", "Claude Skills", "Deep Agents", "LangSmith",
-    "Harness AI Agents", "Anthropic API", "OpenAI API", "LLM Integration",
-    "PostgreSQL", "MySQL", "Supabase",
-    "Docker", "AWS", "GitHub Actions", "CI/CD", "Linux",
-    "Apache Airflow", "Celery", "Redis",
-    "pytest", "Jest", "OpenAPI / Swagger",
+    "React", "Next.js", "TypeScript", "Tailwind CSS",
+    "Python", "FastAPI", "Django REST Framework", "Node.js",
+    "REST APIs", "PostgreSQL", "Redis", "Celery",
+    "AWS", "Docker", "GitHub Actions",
+    "pytest", "Jest", "Playwright",
 ];
 ---
 
@@ -72,14 +63,14 @@ const skillBadges = [
     <div class="m-section-inner">
         <div class="m-meta-strip">
             <span>// SECTION 02 · OPERATOR</span>
-            <span>ROLE::BACKEND · AI</span>
-            <span>EXPERIENCE::4Y+</span>
+            <span>ROLE::PRODUCT · FULL-STACK</span>
+            <span>EXPERIENCE::5Y+</span>
             <span>AUTH::DE</span>
         </div>
 
         <div class="m-section-header">
             <h2 class="m-section-title">About / Operator Profile</h2>
-            <span class="m-mono" style="font-size: 10px;">ID::ABT-001</span>
+            <span class="m-mono m-id">ID::ABT-001</span>
         </div>
 
         <div class="m-about-grid">
@@ -90,11 +81,7 @@ const skillBadges = [
                 <div class="m-about-skill-cluster">
                     <div class="m-label">CORE STACK</div>
                     <div class="m-badge-row">
-                        {skillBadges.map((s, i) => {
-                            const accents = ["teal", "cyan", "lime", "green", "magenta", "orange"];
-                            const c = accents[i % accents.length];
-                            return <span class={`m-badge m-badge-${c}`}>{s}</span>;
-                        })}
+                        {skillBadges.map((s) => <span class="m-badge">{s}</span>)}
                     </div>
                 </div>
             </div>
@@ -104,7 +91,7 @@ const skillBadges = [
                     <div class="m-panel" data-tag={`MOD::SKILL-${String(i+1).padStart(2,'0')}`}>
                         <div class="m-panel-id">SKILL::{String(i+1).padStart(2,'0')}</div>
                         <h3 class="m-display" style="font-size: 16px; margin-bottom: var(--sp-2);">{s.title}</h3>
-                        <p class="m-body" style="font-size: 13px;">{s.body}</p>
+                        <p class="m-body m-about-text">{s.body}</p>
                     </div>
                 ))}
             </div>
@@ -113,15 +100,15 @@ const skillBadges = [
         {showExperience && (
             <div class="m-about-experience">
                 <div class="m-section-header" style="margin-top: var(--sp-8);">
-                    <h2 class="m-section-title">Commercial Experience / Years per Stack</h2>
-                    <span class="m-mono" style="font-size: 10px;">ID::ABT-002</span>
+                    <h2 class="m-section-title">Education</h2>
+                    <span class="m-mono m-id">ID::ABT-002</span>
                 </div>
-
-                <div class="m-grid m-grid-auto">
-                    {commercialXP.map((xp) => (
-                        <div class="m-stat">
-                            <div class={`m-stat-value m-${tierAccent[xp.tier]}`}>{xp.years}Y</div>
-                            <div class="m-stat-label">{xp.name} · {xp.tier.toUpperCase()}</div>
+                <div class="m-grid m-grid-2">
+                    {education.map((e) => (
+                        <div class="m-panel m-about-edu">
+                            <h3 class="m-display" style="font-size: 16px; margin-bottom: var(--sp-2);">{e.title}</h3>
+                            <p class="m-body m-about-text">{e.institution}</p>
+                            <p class="m-mono m-id">{e.period}</p>
                         </div>
                     ))}
                 </div>
@@ -158,6 +145,12 @@ const skillBadges = [
         align-content: start;
     }
 
+    .m-about-text {
+        font-size: 15px;
+    }
+    .m-about-edu {
+        padding: var(--sp-5);
+    }
     .m-about-experience {
         margin-top: var(--sp-4);
     }

@@ -3,88 +3,44 @@ interface Props {
     name?: string;
     role?: string;
     location?: string;
-    yearsExperience?: number;
     intro?: string;
     photo?: string;
 }
 
 const {
     name = "Renato Lagos",
-    role = "Backend Engineer · Python · AI · LLM Agents",
-    location = "Berlin · DE",
-    yearsExperience = 4,
-    intro = "Backend Software Engineer building production Python systems and AI-powered products. Django, FastAPI, PostgreSQL, AWS, Docker. Practicing AI-assisted development with Claude Code across the full SDLC — design, code, tests, reviews. Currently shipping multilingual Anthropic-powered agents for healthcare in Berlin.",
-    photo = "/profile-hero.jpeg",
+    role = "Product Engineer · Full-Stack · Applied AI",
+    location = "Berlin, Germany · Work authorization in Germany · Open to roles in Berlin and remote",
+    intro = "Full-stack product engineer with 5+ years owning features end to end, from data model to API, UI, and deployment. Python, FastAPI, React, and TypeScript. Founder of Pantra, a pre-launch WhatsApp booking agent for dental clinics.",
+    photo = "/profile-photo.jpg",
 } = Astro.props;
-
-const today = new Date().toISOString().slice(0, 10);
 ---
 
 <section class="m-section m-hero m-tagged" data-tag="ID::HERO-001">
     <div class="m-section-inner">
-        <div class="m-meta-strip">
-            <span>// SECTION 01 · OVERVIEW</span>
-            <span>STATUS::ONLINE</span>
-            <span>LAST UPDATED · {today}</span>
-        </div>
-
         <div class="m-hero-grid">
             <div class="m-hero-content m-panel m-panel-accent-lime">
-                <div class="m-panel-id">ID::HERO-001 · PROFILE</div>
-
-                <p class="m-hero-pre m-mono">HI — IDENTIFY</p>
                 <h1 class="m-display m-hero-name">{name}</h1>
                 <h2 class="m-display m-hero-role">{role}</h2>
+                <p class="m-hero-location">{location}</p>
 
                 <p class="m-body m-hero-intro">{intro}</p>
 
-                <div class="m-hero-stats m-grid m-grid-auto">
-                    <div class="m-stat">
-                        <div class="m-stat-value m-lime">{yearsExperience}+</div>
-                        <div class="m-stat-label">YEARS XP</div>
-                    </div>
-                    <div class="m-stat">
-                        <div class="m-stat-value m-teal">PY</div>
-                        <div class="m-stat-label">PRIMARY STACK</div>
-                    </div>
-                    <div class="m-stat">
-                        <div class="m-stat-value m-magenta">AI</div>
-                        <div class="m-stat-label">LLM AGENTS</div>
-                    </div>
-                    <div class="m-stat">
-                        <div class="m-stat-value m-orange">DE</div>
-                        <div class="m-stat-label">BERLIN · EU</div>
-                    </div>
+                <div class="m-hero-actions">
+                    <a class="m-btn m-btn-primary" href="/Renato_Lagos_CV.pdf" download="Renato_Lagos_CV.pdf">DOWNLOAD CV <span aria-hidden="true">↓</span></a>
+                    <a class="m-btn" href="mailto:renato.lagos.a@gmail.com">EMAIL ME</a>
                 </div>
 
-                <div class="m-hero-actions">
-                    <a class="m-btn m-btn-primary" href="/projects">VIEW PROJECTS</a>
-                    <a class="m-btn" href="/contact">TRANSMIT::MSG</a>
+                <div class="m-hero-links">
+                    <a class="m-hero-link" href="https://github.com/RenatoLagos" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="m-hero-link" href="https://www.linkedin.com/in/renato-lagos/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a class="m-hero-link" href="/projects">View projects</a>
                 </div>
             </div>
 
             <aside class="m-hero-side">
-                <div class="m-hero-photo m-tagged" data-tag="IMG::BERLIN-001">
-                    <img src={photo} alt={`${name} — Berlin`} width={600} height={800} loading="eager" />
-                </div>
-
-                <div class="m-meta-strip m-hero-side-meta">
-                    <span>LOC::{location}</span>
-                </div>
-
-                <div class="m-hero-socials">
-                    <a class="m-mono m-hero-social" href="https://github.com/RenatoLagos" target="_blank" rel="noopener noreferrer">
-                        <span>GH</span>
-                        <span>/RenatoLagos</span>
-                    </a>
-                    <a class="m-mono m-hero-social" href="https://www.linkedin.com/in/renato-lagos/" target="_blank" rel="noopener noreferrer">
-                        <span>LI</span>
-                        <span>/renato-lagos</span>
-                    </a>
-                    <a class="m-mono m-hero-social" href="mailto:renato.lagos.a@gmail.com">
-                        <span>EM</span>
-                        <span>renato.lagos.a@gmail.com</span>
-                    </a>
+                <div class="m-hero-photo">
+                    <img src={photo} alt={`${name}, Berlin`} width={900} height={900} loading="eager" />
                 </div>
             </aside>
         </div>
@@ -108,6 +64,9 @@ const today = new Date().toISOString().slice(0, 10);
         .m-hero-grid {
             grid-template-columns: 1fr;
         }
+        .m-hero-side {
+            order: -1;
+        }
     }
 
     .m-hero-content {
@@ -117,10 +76,10 @@ const today = new Date().toISOString().slice(0, 10);
         gap: var(--sp-4);
     }
 
-    .m-hero-pre {
-        font-size: 11px;
-        color: var(--text-3);
-        margin-bottom: 0;
+    @media (max-width: 640px) {
+        .m-hero-content {
+            padding: var(--sp-5);
+        }
     }
 
     .m-hero-name {
@@ -135,33 +94,55 @@ const today = new Date().toISOString().slice(0, 10);
     }
 
     .m-hero-role {
-        font-size: 18px;
+        font-size: 26px;
         font-weight: 500;
         color: var(--accent-teal);
         letter-spacing: -0.01em;
-    }
-
-    .m-hero-intro {
-        max-width: 60ch;
-        margin-top: var(--sp-2);
-    }
-
-    .m-hero-stats {
-        margin-top: var(--sp-3);
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        line-height: 1.2;
     }
 
     @media (max-width: 640px) {
-        .m-hero-stats {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        .m-hero-role {
+            font-size: 20px;
         }
+    }
+
+    .m-hero-location {
+        font-size: 15px;
+        color: var(--text-1);
+        max-width: 60ch;
+    }
+
+    .m-hero-intro {
+        max-width: 56ch;
+        font-size: 16px;
     }
 
     .m-hero-actions {
         display: flex;
         gap: var(--sp-3);
-        margin-top: var(--sp-3);
         flex-wrap: wrap;
+    }
+
+    .m-hero-links {
+        display: flex;
+        gap: var(--sp-5);
+        flex-wrap: wrap;
+    }
+
+    .m-hero-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--text-1);
+        border-bottom: 1px solid transparent;
+        transition: color var(--dur-fast) var(--ease-sharp);
+    }
+
+    .m-hero-link:hover {
+        color: var(--accent-teal);
     }
 
     .m-hero-side {
@@ -183,43 +164,19 @@ const today = new Date().toISOString().slice(0, 10);
         width: 100%;
         height: auto;
         display: block;
-        aspect-ratio: 3 / 4;
+        aspect-ratio: 1 / 1;
         object-fit: cover;
         filter: contrast(1.04) saturate(0.92);
     }
 
-    .m-hero-side-meta {
-        justify-content: flex-start;
-    }
-
-    .m-hero-socials {
-        display: flex;
-        flex-direction: column;
-        gap: var(--sp-2);
-        background: var(--surface-0);
-        border: 1px solid var(--line-subtle);
-        border-radius: var(--r-md);
-        padding: var(--sp-4);
-    }
-
-    .m-hero-social {
-        display: grid;
-        grid-template-columns: 28px 1fr;
-        gap: var(--sp-2);
-        font-size: 11px;
-        color: var(--text-2);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        align-items: center;
-        transition: color var(--dur-fast) var(--ease-sharp);
-    }
-
-    .m-hero-social span:first-child {
-        color: var(--accent-teal);
-        font-weight: 600;
-    }
-
-    .m-hero-social:hover {
-        color: var(--text-0);
+    @media (max-width: 960px) {
+        .m-hero-photo {
+            width: 112px;
+            padding: var(--sp-1);
+        }
+        .m-hero-photo img {
+            aspect-ratio: 1 / 1;
+            object-position: top;
+        }
     }
 </style>

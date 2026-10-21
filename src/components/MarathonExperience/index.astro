@@ -4,26 +4,46 @@ interface Role {
     company: string;
     period: string;
     location: string;
-    description: string;
+    bullets: string[];
     accent?: string;
 }
 
 const roles: Role[] = [
     {
-        role: "Software Engineer (Full Stack)",
+        role: "Founder / Backend AI Engineer",
+        company: "PANTRA",
+        period: "2025 — PRESENT",
+        location: "Berlin, DE",
+        accent: "magenta",
+        bullets: [
+            "Building a WhatsApp booking agent for dental clinics (pre-launch, demoed to clinics): chose the niche, scoped the MVP (WhatsApp only, Telegram/email handoff, no admin dashboard), and built it end to end as sole engineer.",
+            "Built the FastAPI, PostgreSQL, Redis, and Celery backend: Haiku classifier, Sonnet tool-use loop capped at 5 turns, 10 backend-validated tools.",
+            "Prevented double booking with Postgres advisory locks; built idempotent, timezone-correct reminders.",
+        ],
+    },
+    {
+        role: "Software Engineer (Backend / Full Stack)",
         company: "ITAÚ BANK",
         period: "08/2024 — 04/2025",
         location: "Santiago, CL",
         accent: "lime",
-        description: "Built 4 real-time monitoring dashboards (React, Next.js, TypeScript, TailwindCSS) serving 120+ ops users — cut incident response by 35%. Shipped 5 backend microservices (DRF, FastAPI, Node/Express) handling 2M+ daily requests with JWT auth + rate limiting. Migrated 3 monoliths to Docker + AWS API Gateway + ALB — deploys went from 2h to 15min.",
+        bullets: [
+            "Led a team of 4 engineers modernizing the bank's RPA and legacy processes into a single ecosystem on AWS; coordinated stakeholders across finance, cybersecurity, compliance, and retail banking.",
+            "Built 4 real-time dashboards (React, Next.js, TypeScript, Tailwind CSS) for 120+ operations users, cutting incident response time by 35% and initial load time about 40%.",
+            "Built Python, TypeScript, Django REST, and FastAPI services and typed REST clients used by 3 internal products; migrated 3 services to containerized AWS with GitHub Actions CI/CD, cutting deploys from 2 hours to 15 minutes.",
+            "Coordinated deployments and pilot runs before production; mentored juniors and gave code reviews.",
+        ],
     },
     {
-        role: "Full Stack Developer",
+        role: "Backend / Full Stack Developer",
         company: "KPAZ",
         period: "03/2023 — 07/2024",
         location: "Santiago, CL",
         accent: "teal",
-        description: "3 internal dashboards (React/Next/TS/Tailwind) consolidating 8+ REST services — 60% cut in manual reporting for a 30-person ops team. Webhook integration layer (FastAPI + Node/Express) connecting 5 internal systems, 500K+ events/mo at 99.8% uptime. Testing framework (pytest, Jest) at 75% coverage — 40% fewer prod bugs over 6 months.",
+        bullets: [
+            "Built FastAPI and Node.js/Express services processing 500K+ events per month at 99.8% uptime; REST APIs cut manual reporting by 60%.",
+            "Built 3 internal dashboards (React, Next.js, TypeScript); raised Jest and pytest coverage to 75%, cutting production bugs by 40%.",
+        ],
     },
     {
         role: "Software Developer",
@@ -31,7 +51,9 @@ const roles: Role[] = [
         period: "02/2022 — 03/2023",
         location: "Santiago, CL",
         accent: "cyan",
-        description: "Automation solutions (C#, SQL Server) and internal web tools (HTML/CSS/JS) for back-office operations at Big 4 consulting firm.",
+        bullets: [
+            "Delivered Blue Prism, C#, and SQL Server automations that cut manual data processing by 70%.",
+        ],
     },
 ];
 ---
@@ -39,14 +61,14 @@ const roles: Role[] = [
 <section class="m-section m-tagged" data-tag="MOD::EXPERIENCE">
     <div class="m-section-inner">
         <div class="m-meta-strip">
-            <span>// SECTION · COMMERCIAL EXPERIENCE</span>
+            <span>// SECTION · EXPERIENCE</span>
             <span>ROLES::{roles.length}</span>
             <span>FROM::2022</span>
         </div>
 
         <div class="m-section-header">
             <h2 class="m-section-title">Experience / Timeline</h2>
-            <span class="m-mono" style="font-size: 10px;">ID::EXP-TIMELINE</span>
+            <span class="m-mono m-id">ID::EXP-TIMELINE</span>
         </div>
 
         <ol class="m-exp-timeline">
@@ -67,7 +89,11 @@ const roles: Role[] = [
                         </div>
                     </div>
 
-                    <p class="m-body m-exp-desc">{r.description}</p>
+                    <ul class="m-exp-bullets">
+                        {r.bullets.map((b) => (
+                            <li class="m-body m-exp-desc">{b}</li>
+                        ))}
+                    </ul>
                 </li>
             ))}
         </ol>
@@ -105,7 +131,7 @@ const roles: Role[] = [
     }
 
     .m-exp-company {
-        font-size: 11px;
+        font-size: 12px;
         color: var(--accent-teal);
         margin-top: 4px;
     }
@@ -114,8 +140,17 @@ const roles: Role[] = [
         text-align: right;
     }
 
+    .m-exp-bullets {
+        list-style: disc;
+        padding-left: var(--sp-5);
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-2);
+    }
     .m-exp-desc {
-        font-size: 13px;
-        max-width: 90ch;
+        font-size: 15px;
+        line-height: 1.6;
+        max-width: 68ch;
     }
 </style>

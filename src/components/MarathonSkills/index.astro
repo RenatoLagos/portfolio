@@ -1,10 +1,10 @@
 ---
-type Tier = "senior" | "mid" | "junior" | "native" | "b2" | "a1";
+type Tier = "native" | "b2" | "a1";
 
 interface Skill {
     name: string;
-    years?: string;
-    tier: Tier;
+    level?: string;
+    tier?: Tier;
 }
 
 interface Group {
@@ -15,99 +15,65 @@ interface Group {
 
 const groups: Group[] = [
     {
-        title: "Programming Languages",
-        code: "LANG",
-        skills: [
-            { name: "TypeScript", years: "3y", tier: "senior" },
-            { name: "JavaScript", years: "3y", tier: "senior" },
-            { name: "Python",     years: "4y", tier: "senior" },
-            { name: "C#",         years: "2y", tier: "mid" },
-            { name: "PowerShell", years: "1y", tier: "junior" },
-        ],
-    },
-    {
         title: "Frontend",
         code: "FE",
         skills: [
-            { name: "React",        years: "3y", tier: "senior" },
-            { name: "Next.js",      years: "2y", tier: "mid" },
-            { name: "Astro",        years: "1y", tier: "mid" },
-            { name: "TailwindCSS",  years: "3y", tier: "senior" },
+            { name: "React" },
+            { name: "Next.js" },
+            { name: "TypeScript" },
+            { name: "Tailwind CSS" },
         ],
     },
     {
         title: "Backend",
         code: "BE",
         skills: [
-            { name: "Django",     years: "3y", tier: "senior" },
-            { name: "DRF",        years: "3y", tier: "senior" },
-            { name: "FastAPI",    years: "2y", tier: "mid" },
-            { name: "Node.js",    years: "2y", tier: "mid" },
+            { name: "Python" },
+            { name: "FastAPI" },
+            { name: "Django REST Framework" },
+            { name: "Node.js" },
+            { name: "REST APIs" },
         ],
     },
     {
-        title: "Databases",
-        code: "DB",
-        skills: [
-            { name: "PostgreSQL", years: "3y", tier: "senior" },
-            { name: "MySQL",      years: "2y", tier: "mid" },
-            { name: "SQL Server", years: "2y", tier: "mid" },
-            { name: "Supabase",   years: "1y", tier: "mid" },
-        ],
-    },
-    {
-        title: "Orchestration & Automation",
-        code: "ORCH",
-        skills: [
-            { name: "Apache Airflow", years: "1y", tier: "mid" },
-            { name: "FastAPI Webhooks", years: "2y", tier: "mid" },
-            { name: "Python Scripting", years: "4y", tier: "senior" },
-        ],
-    },
-    {
-        title: "Data Processing",
+        title: "Data & Async",
         code: "DATA",
         skills: [
-            { name: "pandas",  years: "3y", tier: "mid" },
-            { name: "NumPy",   years: "3y", tier: "mid" },
-            { name: "ETL",     years: "3y", tier: "senior" },
+            { name: "PostgreSQL" },
+            { name: "Redis" },
+            { name: "Celery" },
         ],
     },
     {
         title: "Cloud & DevOps",
         code: "CLOUD",
         skills: [
-            { name: "AWS",            years: "2y", tier: "mid" },
-            { name: "Docker",         years: "2y", tier: "mid" },
-            { name: "GitHub Actions", years: "2y", tier: "mid" },
-            { name: "Linux",          years: "3y", tier: "senior" },
+            { name: "AWS" },
+            { name: "Docker" },
+            { name: "GitHub Actions" },
         ],
     },
     {
-        title: "API & Authentication",
-        code: "API",
+        title: "Testing",
+        code: "TEST",
         skills: [
-            { name: "REST",          years: "3y", tier: "senior" },
-            { name: "JWT",           years: "2y", tier: "mid" },
-            { name: "OAuth",         years: "2y", tier: "mid" },
-            { name: "OpenAPI",       years: "2y", tier: "mid" },
+            { name: "pytest" },
+            { name: "Jest" },
+            { name: "Playwright" },
         ],
     },
     {
         title: "Languages",
         code: "LANG",
         skills: [
-            { name: "Spanish", years: "Native",       tier: "native" },
-            { name: "English", years: "Professional", tier: "b2" },
-            { name: "German",  years: "Elementary",   tier: "a1" },
+            { name: "Spanish", level: "Native", tier: "native" },
+            { name: "English", level: "B2 / Professional", tier: "b2" },
+            { name: "German", level: "A1-A2, learning", tier: "a1" },
         ],
     },
 ];
 
 const tierAccent: Record<Tier, string> = {
-    senior: "lime",
-    mid: "teal",
-    junior: "cyan",
     native: "green",
     b2: "teal",
     a1: "orange",
@@ -123,7 +89,7 @@ const tierAccent: Record<Tier, string> = {
 
         <div class="m-section-header">
             <h2 class="m-section-title">Skills / Capability Matrix</h2>
-            <span class="m-mono" style="font-size: 10px;">ID::SKL-MATRIX</span>
+            <span class="m-mono m-id">ID::SKL-MATRIX</span>
         </div>
 
         <div class="m-skills-groups">
@@ -135,7 +101,9 @@ const tierAccent: Record<Tier, string> = {
                         {g.skills.map((s) => (
                             <div class="m-skills-row">
                                 <span class="m-skills-name">{s.name}</span>
-                                <span class={`m-badge m-badge-${tierAccent[s.tier]}`}>{s.years}</span>
+                                {s.level && s.tier && (
+                                    <span class={`m-badge m-badge-${tierAccent[s.tier]}`}>{s.level}</span>
+                                )}
                             </div>
                         ))}
                     </div>
