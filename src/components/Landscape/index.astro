@@ -1,39 +1,171 @@
 ---
+/*
+ * The landscape and the Filón demo. Scrolling walks through the five Tenders
+ * screens and two beats of a Quotes illustration. Without JavaScript, with
+ * reduced motion, in print or on a short viewport it is a static figure
+ * followed by the same text as a list.
+ */
+const tenders = [
+    { title: "Reads the documents", body: "Summarises deadlines, amounts and criteria, with citations." },
+    { title: "Flags risks", body: "Checks requirements against the company profile and proposes questions." },
+    { title: "Estimates hours", body: "Uses the company's own history and marks rows that have no basis." },
+    { title: "Costs the offer", body: "Code calculates rates, overhead and margin, not the model." },
+    { title: "Writes the draft", body: "Drafts the technical offer and exports to Word and Excel." },
+];
+
+const quotes = [
+    { title: "Reads the request", body: "Matches each line to the distributor's catalogue." },
+    {
+        title: "Prepares the quote",
+        body: "Applies the customer's price list. Anything without a valid price is left to be confirmed, and a person approves.",
+    },
+];
+
+/* The fictitious example already published on filon.cl. */
+const lines = [
+    { item: 'Manguera hidráulica 1/2" × 2 m', quantity: 4, price: "$18.900" },
+    { item: "Rodamiento de bolas 6205", quantity: 10, price: "$4.200" },
+    { item: 'Válvula de bola 2"', quantity: 2, price: "$36.500" },
+    { item: "Bomba centrífuga 2 HP", quantity: 1, price: null },
+];
+
+const products = [
+    { id: "tenders", name: "Tenders", note: "", steps: tenders },
+    { id: "quotes", name: "Quotes", note: "Illustration", steps: quotes },
+];
+
+const number = (index: number) => String(index + 1).padStart(2, "0");
 ---
 
-<figure class="shell landscape">
-    <div class="frame">
-        <img
-            class="scene"
-            src="/images/atacama-2400.webp"
-            srcset="/images/atacama-1200.webp 1200w, /images/atacama-2400.webp 2400w"
-            sizes="(max-width: 760px) 860px, (max-width: 1440px) 100vw, 1440px"
-            alt="Two volcanic peaks above the Atacama desert in warm evening light"
-            width="2400"
-            height="1500"
-            fetchpriority="high"
-        />
-        <div class="window">
-            <div class="titlebar">
-                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="title">Filón</span>
-            </div>
+<section class="demo" aria-label="How Filón works" data-demo>
+    <div class="ruler" aria-hidden="true"></div>
+    <figure class="shell stage" data-stage>
+        <div class="frame" data-frame>
             <img
-                class="shot"
-                src="/projects/filon.webp"
-                alt="Filón showing a tender document, the five completed steps and the requirements checklist"
-                width="1600"
-                height="928"
+                class="scene"
+                src="/images/atacama-2400.webp"
+                srcset="/images/atacama-1200.webp 1200w, /images/atacama-2400.webp 2400w"
+                sizes="(max-width: 760px) 860px, (max-width: 1440px) 100vw, 1440px"
+                alt="Two volcanic peaks above the Atacama desert in warm evening light"
+                width="2400"
+                height="1500"
+                fetchpriority="high"
             />
+
+            <div class="window tender" data-window>
+                <div class="titlebar">
+                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="title">Filón</span>
+                </div>
+                <img
+                    class="shot"
+                    src="/projects/filon.webp"
+                    alt="Filón showing a tender document, the five completed steps and the requirements checklist"
+                    width="1600"
+                    height="928"
+                    loading="lazy"
+                />
+                <div class="screens">
+                    {tenders.map((_, index) => (
+                        <picture class:list={["screen", { "is-on": index === 0 }]} data-screen>
+                            <source
+                                media="(max-width: 600px)"
+                                srcset={`/projects/filon-demo/tender-m-${index + 1}.webp`}
+                                width="684"
+                                height="774"
+                            />
+                            <img
+                                src={`/projects/filon-demo/tender-${index + 1}.webp`}
+                                alt={index === 0 ? "Filón working through a fictional tender, one step at a time" : ""}
+                                width="1600"
+                                height="928"
+                                loading={index === 0 ? "eager" : "lazy"}
+                                decoding="async"
+                            />
+                        </picture>
+                    ))}
+                </div>
+            </div>
+
+            <div class="quote-area">
+                <div class="window quote">
+                    <div class="titlebar">
+                        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="quote-name">Quotes</span>
+                        <span class="quote-label">Illustration with fictitious data</span>
+                    </div>
+                    <div class="sheet">
+                        <p class="customer" lang="es-CL">Taller Ejemplo SpA</p>
+                        <table>
+                            <thead>
+                                <tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col" class="price">Unit price</th></tr>
+                            </thead>
+                            <tbody>
+                                {lines.map((line) => (
+                                    <tr>
+                                        <th scope="row" lang="es-CL">{line.item}</th>
+                                        <td>{line.quantity}</td>
+                                        <td class="price">{line.price ?? <span class="unpriced">To be confirmed</span>}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        <p class="total price"><span>Total</span><span>Pending 1 line</span></p>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
-    <figcaption>Screenshot with a fictional tender. The interface is in Spanish.</figcaption>
-</figure>
+
+        <div class="captions" data-captions>
+            {products.map((product) => (
+                <div class:list={["product", product.id, { "is-current": product.id === "tenders" }]} data-product>
+                    <h2>{product.name} {product.note && <span>{product.note}</span>}</h2>
+                    <ol>
+                        {product.steps.map((step, index) => (
+                            <li class:list={[{ "is-current": product.id === "tenders" && index === 0 }]} data-beat>
+                                <span class="number" aria-hidden="true">{number(index)}</span>
+                                <div>
+                                    <h3>{step.title}</h3>
+                                    <p>{step.body}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            ))}
+            <p class="count" aria-hidden="true" data-count>01 / 05</p>
+            <div class="progress" aria-hidden="true"><i data-progress></i></div>
+        </div>
+
+        <figcaption>Tender screens show a fictional tender; the tool is in Spanish. Quotes is an illustration.</figcaption>
+    </figure>
+</section>
 
 <style>
+    .demo {
+        --frame: clamp(520px, 62.5vw, 900px);
+        position: relative;
+    }
+
+    /* Occupies the frame's resting place and never sticks, so the parallax can be timed from it. */
+    .ruler {
+        position: absolute;
+        top: 0;
+        width: 1px;
+        height: var(--frame);
+        visibility: hidden;
+    }
+
+    /* Static layout: the figure, its note, then the steps as a list. */
+    .stage {
+        display: flex;
+        flex-direction: column;
+    }
+
     .frame {
         position: relative;
-        height: clamp(520px, 62.5vw, 900px);
+        flex: none;
+        height: var(--frame);
         overflow: hidden;
         border-radius: 0 0 8px 8px;
     }
@@ -47,14 +179,18 @@
     /* Sits low so the peaks stay clear, and runs off the bottom of the frame. */
     .window {
         position: absolute;
-        top: 43%;
-        left: 50%;
-        width: min(960px, 100% - 96px);
-        transform: translateX(-50%);
         overflow: hidden;
         border-radius: 8px 8px 0 0;
         background: var(--bg);
         box-shadow: 0 24px 80px rgba(14, 6, 10, 0.45);
+    }
+
+    .tender {
+        top: 43%;
+        left: 50%;
+        width: min(960px, 100% - 96px);
+        transform: translateX(-50%);
+        transform-origin: 50% 0;
     }
 
     .titlebar {
@@ -90,17 +226,83 @@
         width: 100%;
     }
 
+    .screens,
+    .quote-area,
+    .count,
+    .progress {
+        display: none;
+    }
+
     figcaption {
         margin-top: 12px;
         font-size: 13px;
         color: var(--text-3);
     }
 
-    @media (max-width: 760px) {
-        .frame {
-            height: 520px;
+    .captions {
+        order: 1;
+        margin-top: 48px;
+    }
+
+    .product {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 32px;
+        align-items: start;
+    }
+
+    .product + .product {
+        margin-top: 48px;
+    }
+
+    h2 {
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 1.5;
+    }
+
+    h2 span {
+        margin-left: 8px;
+        font-weight: 400;
+        color: var(--text-3);
+    }
+
+    li {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        padding: 24px 0;
+        border-top: 1px solid var(--hairline);
+    }
+
+    li:last-child {
+        border-bottom: 1px solid var(--hairline);
+    }
+
+    .number {
+        font: 400 13px/24px var(--font-mono);
+        color: var(--text-3);
+    }
+
+    li p {
+        max-width: 60ch;
+        margin-top: 2px;
+        font-size: 14px;
+        color: var(--text-2);
+    }
+
+    @media (max-width: 900px) {
+        .product {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 16px;
         }
-        .window {
+    }
+
+    @media (max-width: 760px) {
+        .demo {
+            --frame: 520px;
+        }
+        .tender {
             top: 210px;
             width: calc(100% - 32px);
         }
@@ -112,9 +314,26 @@
         }
     }
 
+    /* Uses `translate`, leaving the centring `transform` alone. */
+    @media (prefers-reduced-motion: no-preference) {
+        .tender {
+            animation: rise var(--duration-very-slow) var(--ease-smooth-out) backwards;
+            animation-delay: calc(var(--duration-stagger) * 4);
+        }
+        @keyframes rise {
+            from {
+                opacity: 0;
+                translate: 0 var(--distance-large);
+            }
+        }
+    }
+
     @supports (animation-timeline: view()) {
         @media (prefers-reduced-motion: no-preference) {
-            .frame {
+            .demo {
+                timeline-scope: --landscape;
+            }
+            .ruler {
                 view-timeline: --landscape block;
             }
             .scene {
@@ -133,4 +352,374 @@
             }
         }
     }
+
+    /* The scroll demo. The script uses the same media query. */
+    @media screen and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+        :global(.js) .demo {
+            --cap: 148px;
+            --beat: 50svh;
+            --stage: min(100svh - var(--nav-height), var(--frame) + var(--cap));
+            height: calc(var(--stage) + 7 * var(--beat));
+        }
+        :global(.js) .stage {
+            position: sticky;
+            top: var(--nav-height);
+            height: var(--stage);
+            overflow: clip;
+        }
+        :global(.js) .shot {
+            display: none;
+        }
+        :global(.js) .screens {
+            display: block;
+            position: relative;
+            aspect-ratio: 1600 / 928;
+        }
+        /* Later screens fade in over earlier ones, so the window never dips to black. */
+        :global(.js) .screen {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            translate: 0 var(--distance-medium);
+            transition:
+                opacity var(--duration-very-slow) var(--ease-smooth-out),
+                translate var(--duration-very-slow) var(--ease-smooth-out);
+        }
+        :global(.js) .screen.is-on {
+            opacity: 1;
+            translate: 0 0;
+        }
+        :global(.js) .screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        :global(.js) .tender,
+        :global(.js) .quote {
+            transition:
+                opacity var(--duration-very-slow) var(--ease-smooth-out),
+                translate var(--duration-very-slow) var(--ease-smooth-out);
+        }
+        :global(.js) .stage:global(.is-quotes) .tender {
+            opacity: 0;
+            translate: 0 calc(-1 * var(--distance-large));
+        }
+        :global(.js) .quote-area {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            height: calc(var(--stage) - var(--cap));
+            padding-bottom: 24px;
+        }
+        :global(.js) .quote {
+            position: static;
+            transform-origin: bottom center;
+            width: min(600px, 100% - 32px);
+            border-radius: 8px;
+            opacity: 0;
+            translate: 0 var(--distance-large);
+        }
+        :global(.js) .stage:global(.is-quotes) .quote {
+            opacity: 1;
+            translate: 0 0;
+        }
+        .quote .titlebar {
+            gap: 12px;
+            font: 400 11px/1 var(--font-mono);
+            color: var(--text-2);
+        }
+        .quote-label {
+            margin-left: auto;
+            color: var(--text-3);
+        }
+        .sheet {
+            padding: 16px 20px 20px;
+            font-size: 14px;
+        }
+        .customer {
+            font-weight: 500;
+        }
+        table {
+            width: 100%;
+            margin-top: 12px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th,
+        td {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--hairline);
+            font-weight: 400;
+            vertical-align: top;
+        }
+        thead th {
+            font-size: 12px;
+            color: var(--text-3);
+        }
+        th:nth-child(2),
+        td:nth-child(2) {
+            width: 44px;
+            padding-inline: 8px;
+            text-align: right;
+        }
+        th:nth-child(3),
+        td:nth-child(3) {
+            width: 112px;
+            text-align: right;
+        }
+        .unpriced {
+            color: var(--text-2);
+            font-size: 12px;
+        }
+        .total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+        .price {
+            transition: opacity var(--duration-fast) var(--ease-smooth-out);
+        }
+        :global(.js) .stage:not(.is-priced) td.price,
+        :global(.js) .stage:not(.is-priced) th.price,
+        :global(.js) .stage:not(.is-priced) .total {
+            opacity: 0;
+        }
+
+        /* Caption row on the flat background, under what is left of the photo. */
+        :global(.js) .captions {
+            position: absolute;
+            top: calc(var(--stage) - var(--cap));
+            left: var(--gutter);
+            right: var(--gutter);
+            bottom: 0;
+            display: grid;
+            align-content: start;
+            margin: 0;
+            padding-top: 20px;
+            background: var(--bg);
+        }
+        :global(.js) .product,
+        :global(.js) .product + .product {
+            grid-area: 1 / 1;
+            margin: 0;
+            row-gap: 4px;
+        }
+        :global(.js) .product ol {
+            display: grid;
+        }
+        :global(.js) li {
+            grid-area: 1 / 1;
+            display: block;
+            padding: 0;
+            border: 0;
+        }
+        :global(.js) .number {
+            display: none;
+        }
+        :global(.js) h3 {
+            font-size: 18px;
+        }
+        :global(.js) .product,
+        :global(.js) li {
+            opacity: 0;
+            translate: 0 var(--distance-micro);
+            transition:
+                opacity var(--duration-quick) var(--ease-smooth-out),
+                translate var(--duration-quick) var(--ease-smooth-out);
+        }
+        :global(.js) .product.is-current,
+        :global(.js) li.is-current {
+            opacity: 1;
+            translate: 0 0;
+            transition-delay: var(--duration-quick);
+        }
+        :global(.js) .count {
+            display: block;
+            position: absolute;
+            top: 48px;
+            left: 0;
+            font: 400 13px/1.6 var(--font-mono);
+            color: var(--text-3);
+        }
+        :global(.js) .progress {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--hairline);
+        }
+        :global(.js) .progress i {
+            display: block;
+            height: 100%;
+            background: var(--text-2);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        :global(.js) figcaption {
+            position: absolute;
+            bottom: 8px;
+            left: var(--gutter);
+            right: var(--gutter);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* One column: the count moves beside the product name. */
+        @media (max-width: 900px) {
+            :global(.js) .demo {
+                --cap: 172px;
+            }
+            :global(.js) .count {
+                top: 20px;
+                left: auto;
+                right: 0;
+            }
+        }
+
+        @media (max-width: 760px) {
+            :global(.js) .demo {
+                --cap: 212px;
+            }
+            :global(.js) .screens {
+                aspect-ratio: auto;
+                height: 360px;
+            }
+            :global(.js) .screen img {
+                object-position: 45% 0;
+            }
+            :global(.js) .captions {
+                padding-top: 16px;
+            }
+            :global(.js) h3 {
+                font-size: 16px;
+            }
+            :global(.js) .count {
+                top: 16px;
+            }
+            table {
+                margin-top: 8px;
+            }
+            /* The caption below already names the product. The label may take two lines on narrow phones. */
+            .quote-name {
+                display: none;
+            }
+            .quote-label {
+                line-height: 1.3;
+                text-align: right;
+            }
+            .sheet {
+                padding: 10px 14px 12px;
+                font-size: 13px;
+            }
+            th,
+            td {
+                padding: 6px 0;
+                line-height: 1.35;
+            }
+            th:nth-child(3),
+            td:nth-child(3) {
+                width: 76px;
+            }
+        }
+        @media (max-width: 600px) {
+            :global(.js) .screens {
+                height: auto;
+                max-height: 360px;
+                aspect-ratio: 684 / 774;
+            }
+            :global(.js) .screen img {
+                object-position: 50% 0;
+            }
+        }
+    }
 </style>
+
+<script>
+    // Native scrolling only: this reads the position and updates the sticky stage, once per frame.
+    const demo = document.querySelector<HTMLElement>("[data-demo]");
+
+    if (demo && "IntersectionObserver" in window) {
+        const find = (selector: string) => demo.querySelector<HTMLElement>(selector)!;
+        const stage = find("[data-stage]");
+        const frameBox = find("[data-frame]");
+        const tender = find("[data-window]");
+        const captions = find("[data-captions]");
+        const quote = find(".quote");
+        const count = find("[data-count]");
+        const progress = find("[data-progress]");
+        const screens = demo.querySelectorAll("[data-screen]");
+        const products = demo.querySelectorAll("[data-product]");
+        const beats = demo.querySelectorAll("[data-beat]");
+        const tenderSteps = screens.length;
+        const enabled = window.matchMedia(
+            "screen and (prefers-reduced-motion: no-preference) and (min-height: 560px)",
+        );
+        const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+        let pending = 0;
+        let shown = -1;
+
+        const show = (beat: number) => {
+            if (beat === shown) return;
+            shown = beat;
+            const quoting = beat >= tenderSteps;
+            screens.forEach((screen, i) => screen.classList.toggle("is-on", i <= beat));
+            beats.forEach((item, i) => item.classList.toggle("is-current", i === beat));
+            products.forEach((product, i) => product.classList.toggle("is-current", i === Number(quoting)));
+            stage.classList.toggle("is-quotes", quoting);
+            stage.classList.toggle("is-priced", beat === beats.length - 1);
+            const step = quoting ? beat - tenderSteps : beat;
+            const total = quoting ? beats.length - tenderSteps : tenderSteps;
+            count.textContent = `${String(step + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        };
+
+        const update = () => {
+            pending = 0;
+            if (!enabled.matches) {
+                tender.style.transform = "";
+                quote.style.scale = "";
+                return;
+            }
+            const navHeight = parseFloat(getComputedStyle(stage).top) || 0;
+            const pinStart = demo.getBoundingClientRect().top + window.scrollY - navHeight;
+            const travel = demo.offsetHeight - stage.offsetHeight;
+            const past = window.scrollY - pinStart;
+
+            // The window rises from its resting place until it fits above the captions.
+            const room = captions.offsetTop - frameBox.offsetTop;
+            const height = tender.offsetHeight;
+            const scale = Math.min(1, (room - 48) / height);
+            const top = Math.max(24, room - height * scale - 24);
+            const lift = Math.min(0, top - tender.offsetTop);
+            const rise = clamp(window.scrollY / Math.max(pinStart, 1));
+            tender.style.transform = `translate(-50%, ${lift * rise}px) scale(${1 + (scale - 1) * rise})`;
+            // On very small screens the sheet is taller than the space above the captions.
+            quote.style.scale = String(Math.min(1, (room - 48) / quote.offsetHeight));
+
+            progress.style.transform = `scaleX(${clamp(past / travel)})`;
+            show(Math.max(0, Math.min(beats.length - 1, Math.floor((past / travel) * beats.length))));
+        };
+
+        const schedule = () => {
+            if (!pending) pending = window.requestAnimationFrame(update);
+        };
+
+        // Listen only while the demo is on screen; settle once more as it leaves.
+        new IntersectionObserver(([entry]) => {
+            const toggle = entry.isIntersecting ? "addEventListener" : "removeEventListener";
+            window[toggle]("scroll", schedule, { passive: true });
+            schedule();
+        }).observe(demo);
+        window.addEventListener("resize", schedule);
+        enabled.addEventListener("change", schedule);
+        update();
+    }
+</script>

@@ -54,6 +54,9 @@ const Heading = standalone ? "h1" : "h2";
         text-decoration-thickness: 1px;
         text-decoration-color: rgba(255, 255, 255, 0.24);
         text-underline-offset: 8px;
+        transition:
+            color var(--fade),
+            text-decoration-color var(--fade);
     }
 
     .email:hover {
@@ -70,6 +73,16 @@ const Heading = standalone ? "h1" : "h2";
 
     .status {
         font-size: 14px;
+        opacity: 0;
+        translate: 0 var(--distance-micro);
+        transition:
+            opacity var(--duration-quick) var(--ease-smooth-out),
+            translate var(--duration-quick) var(--ease-smooth-out);
+    }
+
+    .status.is-shown {
+        opacity: 1;
+        translate: 0 0;
     }
 
     .others {
@@ -99,16 +112,28 @@ const Heading = standalone ? "h1" : "h2";
     const status = document.querySelector<HTMLElement>("[data-copy-status]");
     if (button && navigator.clipboard) {
         button.hidden = false;
+        let hideTimer = 0;
+        let clearTimer = 0;
+        const show = (message: string) => {
+            if (!status) return;
+            window.clearTimeout(hideTimer);
+            window.clearTimeout(clearTimer);
+            status.textContent = message;
+            status.classList.add("is-shown");
+            hideTimer = window.setTimeout(() => {
+                status.classList.remove("is-shown");
+                const value = getComputedStyle(status).getPropertyValue("--duration-quick").trim();
+                const ms = parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
+                clearTimer = window.setTimeout(() => (status.textContent = ""), ms);
+            }, 2500);
+        };
         button.addEventListener("click", async () => {
             try {
                 await navigator.clipboard.writeText(button.dataset.copyEmail ?? "");
-                if (status) status.textContent = "Email copied";
+                show("Email copied");
             } catch {
-                if (status) status.textContent = "Copy failed, use the link above";
+                show("Copy failed, use the link above");
             }
-            window.setTimeout(() => {
-                if (status) status.textContent = "";
-            }, 2500);
         });
     }
 </script>

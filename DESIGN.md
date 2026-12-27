@@ -36,10 +36,20 @@ Fonts are self-hosted in `public/fonts/` (OFL).
 - Buttons: 40px (44px on touch), radius 4px, no border or shadow. Primary is `#fafafa` on dark text; secondary is `--control`.
 - Text links: underlined, 44px tall.
 - Landscape: full shell width, square top, 8px bottom radius, with the dark app window low enough that the peaks stay visible.
+- Demo captions: product name, mono step count, title, one line and a hairline for progress, on the flat background. Quotes is always labelled as an illustration; it is not a screenshot.
 
 ## Motion
 
-150ms colour transitions and a slow parallax of the landscape (`animation-timeline: view()`, only without reduced-motion). Nothing is hidden until it animates; the site reads fully without JavaScript.
+One scale of durations and easing, from transitions.dev, in `tokens.css`; component CSS uses no literal timings.
+
+- Colour fades: `--fade` (150ms, smooth-out).
+- Buttons dip to 0.97 when pressed. Hover colour only on hover-capable pointers.
+- Mobile menu grows from the toggle: 250ms open, 150ms close.
+- Home entrance: headline, paragraph, buttons, then the app window (CSS only).
+- Scroll demo: the Filón window rises as you scroll, then a sticky stage walks through five Tenders screens and two Quotes beats, 50svh each. Native scrolling only. Screens cross-fade with the same tokens.
+- Slow parallax of the landscape (`animation-timeline: view()`).
+
+With reduced motion nothing moves. The site reads fully without JavaScript. The demo falls back to a static figure and a list with reduced motion, without JavaScript, in print and on viewports under 560px tall.
 
 ## Code
 

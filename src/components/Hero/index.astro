@@ -41,6 +41,33 @@ import { site } from "../../data/site";
         margin-top: 32px;
     }
 
+    /* Entrance on load. Only the start is declared, so it always ends at rest.
+       On narrow screens the lines are inline: they fade and unblur without rising,
+       and keeping one rule for all widths means a resize never replays it. */
+    @media (prefers-reduced-motion: no-preference) {
+        .line,
+        p,
+        .actions {
+            animation: reveal var(--duration-very-slow) var(--ease-smooth-out) backwards;
+        }
+        .line + .line {
+            animation-delay: var(--duration-stagger);
+        }
+        p {
+            animation-delay: calc(var(--duration-stagger) * 2);
+        }
+        .actions {
+            animation-delay: calc(var(--duration-stagger) * 3);
+        }
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                translate: 0 var(--distance-medium);
+                filter: blur(var(--blur-medium));
+            }
+        }
+    }
+
     /* Narrow screens cannot hold the two set lines, so the headline flows. */
     @media (max-width: 600px) {
         .line {

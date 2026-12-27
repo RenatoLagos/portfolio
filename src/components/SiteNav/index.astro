@@ -142,7 +142,12 @@ const isCurrent = (href: string) => activePath.replace(/\/$/, "") === href;
 
     .toggle-lines {
         position: relative;
-        transform: translateY(-3px);
+        transform: translateY(-3px) rotate(0deg);
+    }
+
+    .toggle-lines,
+    .toggle-lines::after {
+        transition: transform var(--duration-quick) var(--ease-smooth-out);
     }
 
     .toggle-lines::after {
@@ -152,12 +157,16 @@ const isCurrent = (href: string) => activePath.replace(/\/$/, "") === href;
     }
 
     .toggle[aria-expanded="true"] .toggle-lines {
-        transform: rotate(45deg);
+        transform: translateY(0) rotate(45deg);
     }
 
     .toggle[aria-expanded="true"] .toggle-lines::after {
-        top: 0;
-        transform: rotate(-90deg);
+        transform: translateY(-6px) rotate(-90deg);
+    }
+
+    .toggle[aria-expanded="true"] .toggle-lines,
+    .toggle[aria-expanded="true"] .toggle-lines::after {
+        transition-duration: var(--duration-fast);
     }
 
     .visually-hidden {
@@ -197,8 +206,13 @@ const isCurrent = (href: string) => activePath.replace(/\/$/, "") === href;
         :global(.js) .toggle {
             display: inline-flex;
         }
+        /* Closed state has no transition, so nothing animates on load or resize. */
         :global(.js) .menu {
-            display: none;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(var(--scale-medium));
+            transform-origin: top right;
             position: absolute;
             top: 100%;
             left: 0;
@@ -211,7 +225,22 @@ const isCurrent = (href: string) => activePath.replace(/\/$/, "") === href;
             border-bottom: 1px solid var(--hairline);
         }
         :global(.js) .menu.open {
-            display: flex;
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+            transition:
+                transform var(--duration-fast) var(--ease-smooth-out),
+                opacity var(--duration-fast) var(--ease-smooth-out),
+                visibility 0s;
+        }
+        /* visibility flips only after the fade, keeping closed links out of reach. */
+        :global(.js) .menu.closing {
+            transform: scale(var(--scale-tiny));
+            transition:
+                transform var(--duration-quick) var(--ease-smooth-out),
+                opacity var(--duration-quick) var(--ease-smooth-out),
+                visibility 0s linear var(--duration-quick);
         }
         :global(.js) .links {
             flex-direction: column;
@@ -235,8 +264,17 @@ const isCurrent = (href: string) => activePath.replace(/\/$/, "") === href;
     const menu = document.querySelector<HTMLElement>("[data-nav-menu]");
 
     if (toggle && menu) {
+        let closeTimer = 0;
         const setOpen = (open: boolean) => {
+            const closing = !open && menu.classList.contains("open");
+            window.clearTimeout(closeTimer);
             menu.classList.toggle("open", open);
+            menu.classList.toggle("closing", closing);
+            if (closing) {
+                const value = getComputedStyle(menu).getPropertyValue("--duration-quick").trim();
+                const ms = parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
+                closeTimer = window.setTimeout(() => menu.classList.remove("closing"), ms);
+            }
             toggle.setAttribute("aria-expanded", String(open));
         };
         toggle.addEventListener("click", () => setOpen(!menu.classList.contains("open")));

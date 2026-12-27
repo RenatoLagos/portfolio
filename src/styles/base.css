@@ -161,7 +161,15 @@ p {
     font: 500 14px/1 var(--font-sans);
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color var(--fade);
+    transition:
+        scale var(--duration-quick) var(--ease-smooth-out),
+        background-color var(--fade);
+}
+
+/* Press: a quick dip, a slightly slower release. */
+.btn:active {
+    scale: var(--scale-medium);
+    transition-duration: var(--duration-micro), var(--duration-quick);
 }
 
 .btn-primary {
@@ -169,17 +177,19 @@ p {
     color: var(--bg);
 }
 
-.btn-primary:hover {
-    background: #d9d9d9;
-}
-
 .btn-secondary {
     background: var(--control);
     color: var(--text);
 }
 
-.btn-secondary:hover {
-    background: var(--control-hover);
+@media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+        background: #d9d9d9;
+    }
+
+    .btn-secondary:hover {
+        background: var(--control-hover);
+    }
 }
 
 .btn[hidden] {
@@ -221,5 +231,10 @@ p {
     *::before,
     *::after {
         transition-duration: 0ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    .btn:active {
+        scale: none;
     }
 }

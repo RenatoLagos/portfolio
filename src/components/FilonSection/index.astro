@@ -1,14 +1,6 @@
 ---
 import { site } from "../../data/site";
 
-const steps = [
-    { title: "Reads the documents", body: "Summarises deadlines, amounts and criteria, with citations." },
-    { title: "Flags risks", body: "Checks requirements against the company profile and proposes questions." },
-    { title: "Estimates hours", body: "Uses the company's own history and marks rows that have no basis." },
-    { title: "Costs the offer", body: "Code calculates rates, overhead and margin, not the model." },
-    { title: "Writes the draft", body: "Drafts the technical offer and exports to Word and Excel." },
-];
-
 const build = [
     "A five-step Claude tool-use agent in TypeScript and Next.js, with a strict schema per step.",
     "Quotes are located in the source document and marked verified or unverified.",
@@ -29,18 +21,6 @@ const build = [
     </div>
 
     <div>
-        <ol class="rows">
-            {steps.map((step, index) => (
-                <li class="step">
-                    <span class="number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    <div>
-                        <h3>{step.title}</h3>
-                        <p class="secondary">{step.body}</p>
-                    </div>
-                </li>
-            ))}
-        </ol>
-
         <h3 class="build-title">How it is built</h3>
         <ul class="build secondary">
             {build.map((item) => <li>{item}</li>)}
@@ -67,39 +47,11 @@ const build = [
         margin-top: 32px;
     }
 
-    @media (min-width: 901px) {
-        .intro {
-            position: sticky;
-            top: calc(var(--nav-height) + 40px);
-        }
-    }
-
-    .step {
-        display: grid;
-        grid-template-columns: 48px minmax(0, 1fr);
-        padding: 24px 0;
-    }
-
-    .number {
-        font: 400 13px/24px var(--font-mono);
-        color: var(--text-3);
-    }
-
-    .step p {
-        max-width: 60ch;
-        margin-top: 2px;
-        font-size: 14px;
-    }
-
-    .build-title {
-        margin-top: 48px;
-    }
-
     .build {
         display: grid;
         gap: 12px;
         max-width: 60ch;
-        margin-top: 12px;
+        margin-top: 24px;
         font-size: 14px;
     }
 </style>

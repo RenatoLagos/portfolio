@@ -58,6 +58,7 @@ const projects = (await getProjects()).filter((project) => project.id !== "filon
         font: 400 13px/1.6 var(--font-mono);
         color: var(--text-3);
         white-space: nowrap;
+        transition: color var(--fade);
     }
 
     .row:hover .when {
