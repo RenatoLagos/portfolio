@@ -35,7 +35,7 @@ export const roles: Role[] = [
         period: "08/2024 — 04/2025",
         location: "Santiago, CL",
         bullets: [
-            "Led a team of 4 engineers modernizing the bank's RPA and legacy processes into a single ecosystem on AWS; coordinated stakeholders across finance, cybersecurity, compliance, and retail banking.",
+            "Led a team of engineers modernizing the bank's RPA and legacy processes into a single ecosystem on AWS; coordinated stakeholders across finance, cybersecurity, compliance, and retail banking.",
             "Built 4 real-time dashboards (React, Next.js, TypeScript, Tailwind CSS) for 120+ operations users, cutting incident response time by 35% and initial load time about 40%.",
             "Built Python, TypeScript, Django REST, and FastAPI services and typed REST clients used by 3 internal products; migrated 3 services to containerized AWS with GitHub Actions CI/CD, cutting deploys from 2 hours to 15 minutes.",
             "Coordinated deployments and pilot runs before production; mentored juniors and reviewed the team's code.",

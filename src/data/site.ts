@@ -14,4 +14,4 @@ export const site = {
 };
 
 export const intro =
-    "Founder of Filón and AI engineer based in Santiago, Chile. I have been building software since 2022, including consulting and banking. At Itaú Bank I led a team of 4 engineers, reviewed their code, and worked with finance, cybersecurity and compliance on a modernization onto AWS. I work across the stack: Python, FastAPI and PostgreSQL on the back end, React, Next.js and TypeScript on the front end, shipped to AWS with Docker and CI/CD.";
+    "Founder of Filón and AI engineer based in Santiago, Chile. I have been building software since 2022, including consulting and banking. At Itaú Bank I led a team of engineers, reviewed their code, and worked with finance, cybersecurity and compliance on a modernization onto AWS. I work across the stack: Python, FastAPI and PostgreSQL on the back end, React, Next.js and TypeScript on the front end, shipped to AWS with Docker and CI/CD.";

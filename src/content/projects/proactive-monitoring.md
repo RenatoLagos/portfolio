@@ -1,7 +1,7 @@
 ---
 id: proactive-monitoring
 title: "Proactive Monitoring System — Itaú Bank"
-summary: "4 real-time dashboards for 120+ operations users, cutting incident response time by 35% and initial load time about 40%. Delivered while leading a team of 4 engineers modernizing the bank's RPA and legacy processes on AWS."
+summary: "4 real-time dashboards for 120+ operations users, cutting incident response time by 35% and initial load time about 40%. Delivered while leading a team of engineers modernizing the bank's RPA and legacy processes on AWS."
 tagline: "4 real-time dashboards for 120+ operations users at Itaú Bank."
 stack:
   - React
