@@ -24,7 +24,7 @@ export const roles: Role[] = [
         period: "2025 — present",
         location: "Remote · Santiago, CL",
         bullets: [
-            "Building a WhatsApp booking agent for dental clinics (pre-launch, demoed to clinics): chose the niche, scoped the MVP (WhatsApp only, Telegram/email handoff, no admin dashboard), and built it end to end as sole engineer.",
+            "Building a WhatsApp booking agent for dental clinics: chose the niche, scoped the MVP (WhatsApp only, Telegram/email handoff, no admin dashboard), and built it end to end as sole engineer.",
             "Built the FastAPI, PostgreSQL, Redis, and Celery backend: Haiku classifier, Sonnet tool-use loop capped at 5 turns, 10 backend-validated tools.",
             "Prevented double booking with Postgres advisory locks; built idempotent, timezone-correct reminders.",
         ],

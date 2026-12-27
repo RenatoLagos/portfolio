@@ -9,7 +9,6 @@ const statusLabels: Record<string, string> = {
     wip: "In progress",
     live: "Live",
     draft: "Draft",
-    "pre-launch": "Pre-launch",
     delivered: "Delivered",
     demo: "Working demo",
 };
@@ -44,7 +43,7 @@ const coverSizes: Record<string, [number, number]> = {
                                 {p.role && (<div><dt>Role</dt><dd>{p.role}</dd></div>)}
                                 <div><dt>Client</dt><dd>{p.client}</dd></div>
                                 <div><dt>Period</dt><dd class="mono">{when(project)}</dd></div>
-                                <div><dt>Status</dt><dd>{statusLabels[p.status]}</dd></div>
+                                {p.status && (<div><dt>Status</dt><dd>{statusLabels[p.status]}</dd></div>)}
                             </dl>
                         </div>
                         <div class="body">

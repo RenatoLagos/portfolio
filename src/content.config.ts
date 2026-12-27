@@ -17,8 +17,8 @@ const projects = defineCollection({
         client: z.string().default("Own Project"),
         role: z.string().optional(),
         status: z
-            .enum(["active", "archived", "wip", "live", "draft", "pre-launch", "delivered", "demo"])
-            .default("active"),
+            .enum(["active", "archived", "wip", "live", "draft", "delivered", "demo"])
+            .optional(),
         links: z.record(z.string()).default({}),
         repo: z
             .object({
