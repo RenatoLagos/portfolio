@@ -20,7 +20,6 @@ role: "Full Stack Engineer"
 status: active
 links:
   live: "https://fer-real-spanish.vercel.app"
-  source: "https://github.com/RenatoLagos/FerRealSpanish"
 ---
 
 ## FerRealSpanish

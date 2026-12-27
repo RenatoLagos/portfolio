@@ -18,7 +18,7 @@ client: "Personal project"
 role: "Sole author"
 status: active
 links:
-  source: "https://github.com/RenatoLagos/chief-of-staff"
+  source: "https://github.com/RenatoLagos/multi-agent-assistant"
 ---
 
 ## Multi-Agent AI Assistant

@@ -17,7 +17,8 @@ period: "Apr — May 2026"
 client: "Personal project"
 role: "Sole author"
 status: active
-links: {}
+links:
+  source: "https://github.com/RenatoLagos/checklist-recognition"
 ---
 
 ## Checklist Recognition System
