@@ -8,8 +8,6 @@ export const site = {
     github: "https://github.com/RenatoLagos",
     filon: "https://filon.cl/en",
     filonHowItWorks: "https://filon.cl/en/how-it-works",
-    cv: "/Renato_Lagos_CV.pdf",
-    cvFileName: "Renato_Lagos_CV.pdf",
     photo: "/profile-photo.jpg",
 };
 

@@ -30,7 +30,7 @@ src/
   layouts/Layout.astro    Head, SEO and social meta tags
   pages/                  Routes: /, /about, /projects, /contact
   styles/                 tokens.css and base.css (see DESIGN.md)
-public/                   CV PDF, fonts, images, favicon, social image, robots.txt
+public/                   fonts, images, favicon, social image, robots.txt
 ```
 
 ## Editing content
@@ -38,7 +38,6 @@ public/                   CV PDF, fonts, images, favicon, social image, robots.t
 - Projects: add or edit a file in `src/content/projects/`. `order` controls the position; `tagline` (max 70 characters) is the line shown on the home page.
 - New cover image: also add its size to `coverSizes` in `src/components/ProjectList/index.astro`.
 - Experience: `src/data/experience.ts`.
-- CV: replace `public/Renato_Lagos_CV.pdf`.
 - Site URL: set `site` in `astro.config.mjs` (canonical URLs, social tags and sitemap).
 
 ## Credits
