@@ -1,20 +1,24 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import MarathonHero from "@components/MarathonHero/index.astro";
-import MarathonAbout from "@components/MarathonAbout/index.astro";
-import MarathonProjects from "@components/MarathonProjects/index.astro";
-import MarathonContact from "@components/MarathonContact/index.astro";
+import Hero from "@components/Hero/index.astro";
+import Landscape from "@components/Landscape/index.astro";
+import FilonSection from "@components/FilonSection/index.astro";
+import WorkList from "@components/WorkList/index.astro";
+import AboutSection from "@components/About/index.astro";
+import ContactSection from "@components/Contact/index.astro";
 ---
 
 <Layout
-    title="Renato Lagos — Product Engineer, Full-Stack & Applied AI · Berlin"
-    description="Product engineer in Berlin. React, Next.js, TypeScript, Python, FastAPI, PostgreSQL. Led a team of 4 at a bank. Founder of Pantra, a pre-launch WhatsApp booking agent."
+    title="Renato Lagos — Founder of Filón, AI Engineer · Santiago"
+    description="Founder of Filón, an AI agent that drafts proposals for mining tenders. AI engineer in Santiago, Chile: Python, TypeScript, React, AWS. Led a team of 4 at Itaú Bank."
     activePath="/"
 >
     <main>
-        <MarathonHero />
-        <MarathonAbout showExperience={false} />
-        <MarathonProjects title="Featured Work" limit={6} sectionId="MOD::PROJECTS·FEATURED" />
-        <MarathonContact />
+        <Hero />
+        <Landscape />
+        <FilonSection />
+        <WorkList />
+        <AboutSection />
+        <ContactSection />
     </main>
 </Layout>

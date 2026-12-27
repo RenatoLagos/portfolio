@@ -1,18 +1,17 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import MarathonProjects from "@components/MarathonProjects/index.astro";
+import ProjectList from "@components/ProjectList/index.astro";
 ---
 
 <Layout
     title="Projects — Renato Lagos"
-    description="Selected projects: Pantra (pre-launch WhatsApp booking agent), Pilot, Itaú dashboards, a video processing pipeline and chief-of-staff."
+    description="Selected projects: Filón (proposals for mining tenders), Pantra (WhatsApp booking agent), Itaú dashboards, Pilot and more."
     activePath="/projects"
 >
     <main>
-        <MarathonProjects
-            title="All Projects / Index"
-            showFilters={true}
-            sectionId="MOD::PROJECTS·INDEX"
-        />
+        <div class="shell page-top">
+            <h1>Work</h1>
+        </div>
+        <ProjectList />
     </main>
 </Layout>

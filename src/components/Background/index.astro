@@ -1,0 +1,183 @@
+---
+const skillBlocks = [
+    {
+        title: "Full-stack product work",
+        body: "React, Next.js, TypeScript, and Tailwind CSS on the front end; Python, FastAPI, Django REST Framework, and Node.js on the back end. Typed REST clients used by 3 internal products.",
+    },
+    {
+        title: "Applied AI",
+        body: "Filón runs a five-step Claude agent with a strict schema per step. Quotes are checked against the source document and costs are computed in code, so the model proposes and a person approves.",
+    },
+    {
+        title: "Cloud and DevOps",
+        body: "Dockerized services on AWS with GitHub Actions CI/CD. Migrated 3 services to containerized AWS at a bank, cutting deploys from 2 hours to 15 minutes.",
+    },
+    {
+        title: "Data and reliability",
+        body: "PostgreSQL, Redis, and Celery. Postgres advisory locks to prevent double booking, idempotent timezone-correct reminders, and Jest and pytest coverage raised to 75% at KPAZ.",
+    },
+];
+
+const education = [
+    {
+        title: "B.A., Business Administration & Economics",
+        institution: "Universidad Diego Portales",
+        period: "2018 – 2021",
+    },
+    {
+        title: "Harvard CS50 Series (CS50P, CS50W, CS50AI)",
+        institution: "HarvardX / edX",
+        period: "2022 – 2023",
+    },
+];
+
+const matrix = [
+    { title: "Frontend", skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+    { title: "Backend", skills: ["Python", "FastAPI", "Django REST Framework", "Node.js", "REST APIs"] },
+    { title: "Applied AI", skills: ["Claude API", "OpenAI API", "LLM agents", "pgvector"] },
+    { title: "Data and async", skills: ["PostgreSQL", "Redis", "Celery"] },
+    { title: "Cloud and DevOps", skills: ["AWS", "Docker", "GitHub Actions"] },
+    { title: "Testing", skills: ["pytest", "Jest", "Playwright"] },
+];
+
+const languages = [
+    { name: "Spanish", level: "Native" },
+    { name: "English", level: "B2 / Professional" },
+    { name: "German", level: "A1-A2, learning" },
+];
+---
+
+<section class="shell section">
+    <h2>Skills</h2>
+    <div class="blocks">
+        {skillBlocks.map((block) => (
+            <div class="column">
+                <h3>{block.title}</h3>
+                <p class="secondary">{block.body}</p>
+            </div>
+        ))}
+    </div>
+</section>
+
+<section class="shell section">
+    <h2>Stack</h2>
+    <div class="matrix">
+        {matrix.map((group) => (
+            <div class="column">
+                <h3>{group.title}</h3>
+                <ul class="secondary">
+                    {group.skills.map((skill) => <li>{skill}</li>)}
+                </ul>
+            </div>
+        ))}
+    </div>
+</section>
+
+<section class="shell section">
+    <h2>Education</h2>
+    <ul class="rows list">
+        {education.map((item) => (
+            <li class="split">
+                <h3>{item.title}</h3>
+                <div class="detail">
+                    <span class="secondary">{item.institution}</span>
+                    <span class="dates">{item.period}</span>
+                </div>
+            </li>
+        ))}
+    </ul>
+</section>
+
+<section class="shell section">
+    <h2>Languages</h2>
+    <ul class="rows list">
+        {languages.map((language) => (
+            <li class="split language">
+                <span>{language.name}</span>
+                <span class="secondary">{language.level}</span>
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    .blocks,
+    .matrix {
+        display: grid;
+        column-gap: 32px;
+        row-gap: 40px;
+        margin-top: 40px;
+    }
+
+    .blocks {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .matrix {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .column {
+        border-top: 1px solid var(--hairline);
+        padding-top: 20px;
+    }
+
+    .column p,
+    .column ul {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    .column li {
+        padding: 2px 0;
+    }
+
+    .list {
+        margin-top: 40px;
+    }
+
+    .list > li {
+        padding: 22px 0;
+        row-gap: 4px;
+        align-items: baseline;
+    }
+
+    .list h3 {
+        font-weight: 400;
+    }
+
+    .detail {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 24px;
+        font-size: 14px;
+    }
+
+    .dates {
+        font: 400 13px/1.6 var(--font-mono);
+        color: var(--text-3);
+    }
+
+    .list > .language {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    @media (max-width: 1100px) {
+        .blocks {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .matrix {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .blocks {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .matrix {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+</style>

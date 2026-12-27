@@ -2,6 +2,7 @@
 id: pilot-daymark
 title: "Pilot (Daymark) — Printable Habit Tracker"
 summary: "Personal project. Print PDF sheets with a unique QR per page, tick boxes by hand, then upload a photo. The API returns 202 and processes the scan asynchronously, and Claude Haiku vision reads the checkboxes using forced tool use. Covered by pytest, Vitest and Playwright."
+tagline: "Printable habit sheets; Claude Haiku vision reads the checkboxes."
 stack:
   - Next.js
   - React
@@ -10,13 +11,12 @@ stack:
   - Claude vision
 images: []
 show: true
-order: 2
+order: 4
 date: 2026-04-01
 period: "Apr — May 2026"
 client: "Personal project"
 role: "Sole author"
 status: active
-accent: cyan
 links: {}
 ---
 

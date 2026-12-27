@@ -1,0 +1,114 @@
+---
+import { site, intro } from "../../data/site";
+import { roles } from "../../data/experience";
+
+interface Props {
+    /** "page" is the top of /about; "summary" is the home section. */
+    variant?: "page" | "summary";
+}
+
+const { variant = "summary" } = Astro.props;
+const isPage = variant === "page";
+const Heading = isPage ? "h1" : "h2";
+---
+
+<section class:list={["shell", "split", isPage ? "page-top" : "section"]}>
+    <div>
+        <Heading class="heading">About</Heading>
+        <img
+            class="portrait"
+            src={site.photo}
+            alt={`Portrait of ${site.name}`}
+            width="900"
+            height="900"
+            loading={isPage ? "eager" : "lazy"}
+        />
+    </div>
+
+    <div class="text">
+        <p class="intro">{intro}</p>
+
+        {!isPage && (
+            <ul class="rows experience">
+                {roles.map((role) => (
+                    <li>
+                        <span class="company">{role.company}</span>
+                        <span class="role secondary">{role.role}</span>
+                        <span class="dates">{role.period}</span>
+                    </li>
+                ))}
+            </ul>
+            <a class="text-link full" href="/about">Full experience</a>
+        )}
+    </div>
+</section>
+
+<style>
+    .portrait {
+        width: 100%;
+        max-width: 380px;
+        margin-top: 40px;
+        border-radius: var(--radius);
+    }
+
+    /* Aligns the text with the top of the portrait, not with the heading. */
+    .text {
+        padding-top: calc(clamp(24px, 2.2vw, 28px) * 1.25 + 40px);
+    }
+
+    h1 + .portrait {
+        margin-top: 48px;
+    }
+
+    .page-top .text {
+        padding-top: calc(clamp(34px, 4.4vw, 52px) * 1.1 + 48px);
+    }
+
+    .intro {
+        max-width: 60ch;
+        font-size: 18px;
+        line-height: 1.65;
+    }
+
+    .experience {
+        margin-top: 48px;
+    }
+
+    li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 24px;
+        padding: 18px 0;
+        font-size: 14px;
+    }
+
+    .company {
+        font-size: 16px;
+    }
+
+    .role {
+        grid-column: 1;
+    }
+
+    .dates {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: baseline;
+        font: 400 13px/1.6 var(--font-mono);
+        color: var(--text-3);
+    }
+
+    .full {
+        margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+        .text,
+        .page-top .text {
+            padding-top: 0;
+        }
+        .intro {
+            font-size: 16px;
+        }
+    }
+</style>

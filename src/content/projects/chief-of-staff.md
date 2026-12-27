@@ -2,6 +2,7 @@
 id: chief-of-staff
 title: "chief-of-staff — Local-First AI Assistant"
 summary: "Personal tool. Local-first assistant on FastAPI and PostgreSQL with pgvector semantic memory (cosine retrieval), an intent classifier and a router with four specialist agents (finance, productivity, health, strategy), a ports-and-adapters layout and an OpenAI-to-Anthropic fallback."
+tagline: "Local-first assistant with pgvector semantic memory."
 stack:
   - Python
   - FastAPI
@@ -11,12 +12,11 @@ stack:
   - Anthropic
 images: []
 show: true
-order: 5
+order: 6
 date: 2026-06-30
 client: "Personal project"
 role: "Sole author"
 status: active
-accent: teal
 links:
   source: "https://github.com/RenatoLagos/chief-of-staff"
 ---

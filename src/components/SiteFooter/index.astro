@@ -1,0 +1,59 @@
+---
+import { site } from "../../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="shell">
+    <div class="line">
+        <ul>
+            <li>{site.name}</li>
+            <li>{site.location}</li>
+            <li>{year}</li>
+        </ul>
+        <ul>
+            <li><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={`mailto:${site.email}`}>Email</a></li>
+            <li><a href={site.cv} download={site.cvFileName}>CV</a></li>
+        </ul>
+        <p>Landscape photo by Marek Piwnicki</p>
+    </div>
+</footer>
+
+<style>
+    footer {
+        margin-top: var(--section-space);
+        padding-bottom: 24px;
+    }
+
+    .line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 32px;
+        padding-top: 16px;
+        border-top: 1px solid var(--hairline);
+        font-size: 13px;
+        color: var(--text-3);
+    }
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 20px;
+    }
+
+    li,
+    a,
+    p {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    a:hover {
+        color: var(--text);
+    }
+</style>

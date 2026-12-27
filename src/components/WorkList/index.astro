@@ -1,0 +1,90 @@
+---
+import { getProjects, shortName, when } from "../../data/projects";
+
+const projects = (await getProjects()).filter((project) => project.id !== "filon");
+---
+
+<section class="shell section">
+    <h2>Work</h2>
+    <ul class="rows list">
+        {projects.map((project) => (
+            <li>
+                <a class="row split" href={`/projects#${project.id}`}>
+                    <span class="name">{shortName(project)}</span>
+                    <span class="detail">
+                        <span class="tagline">{project.data.tagline}</span>
+                        <span class="when">{when(project)}</span>
+                    </span>
+                </a>
+            </li>
+        ))}
+    </ul>
+    <a class="text-link all" href="/projects">All projects</a>
+</section>
+
+<style>
+    .list {
+        margin-top: 40px;
+    }
+
+    .row {
+        align-items: baseline;
+        padding: 22px 0;
+        transition: background-color var(--fade);
+    }
+
+    .row:hover {
+        background: var(--raised);
+    }
+
+    .detail {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .tagline {
+        font-size: 14px;
+        color: var(--text-2);
+        transition: color var(--fade);
+    }
+
+    .row:hover .tagline {
+        color: var(--text);
+    }
+
+    .when {
+        font: 400 13px/1.6 var(--font-mono);
+        color: var(--text-3);
+        white-space: nowrap;
+    }
+
+    .row:hover .when {
+        color: var(--text-2);
+    }
+
+    .all {
+        margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+        .row {
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 4px 16px;
+            padding: 20px 0;
+        }
+        .detail {
+            display: contents;
+        }
+        .tagline {
+            text-wrap: balance;
+            grid-column: 1 / -1;
+            grid-row: 2;
+        }
+        .when {
+            grid-column: 2;
+            grid-row: 1;
+        }
+    }
+</style>

@@ -1,0 +1,29 @@
+:root {
+    --bg: #0e0e0e;
+    --raised: #171717;
+    --control: #262626;
+    --control-hover: #303030;
+    --hairline: rgba(255, 255, 255, 0.08);
+
+    --text: #ededed;
+    --text-2: #a1a1a1;
+    --text-3: #858585;
+
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, monospace;
+    --font-pixel: "Geist Pixel Square", var(--font-mono);
+
+    --shell-max: 1440px;
+    --gutter: 32px;
+    --nav-height: 64px;
+    --section-space: clamp(140px, 11vw, 168px);
+    --radius: 4px;
+    --fade: 150ms ease;
+}
+
+@media (max-width: 760px) {
+    :root {
+        --gutter: 20px;
+        --section-space: 92px;
+    }
+}

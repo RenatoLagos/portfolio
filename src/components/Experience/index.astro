@@ -1,0 +1,62 @@
+---
+import { roles } from "../../data/experience";
+---
+
+<section class="shell section">
+    <h2>Experience</h2>
+    <ol class="rows list">
+        {roles.map((role) => (
+            <li class="split">
+                <div>
+                    <h3>{role.company}</h3>
+                    <p class="secondary">{role.role}</p>
+                    <p class="dates">{role.period}</p>
+                    <p class="place">{role.location}</p>
+                </div>
+                <ul class="bullets secondary">
+                    {role.bullets.map((bullet) => <li>{bullet}</li>)}
+                </ul>
+            </li>
+        ))}
+    </ol>
+</section>
+
+<style>
+    .list {
+        margin-top: 40px;
+    }
+
+    .list > li {
+        padding: 32px 0;
+    }
+
+    .split p {
+        font-size: 14px;
+    }
+
+    .dates {
+        margin-top: 12px;
+        font-family: var(--font-mono);
+        color: var(--text-3);
+    }
+
+    .split .dates {
+        font-size: 13px;
+    }
+
+    .place {
+        color: var(--text-3);
+    }
+
+    .bullets {
+        display: grid;
+        gap: 12px;
+        max-width: 60ch;
+    }
+
+    @media (max-width: 900px) {
+        .list > li {
+            row-gap: 20px;
+        }
+    }
+</style>

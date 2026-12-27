@@ -6,6 +6,7 @@ const projects = defineCollection({
     schema: z.object({
         title: z.string(),
         summary: z.string().default(""),
+        tagline: z.string().max(70).optional(),
         stack: z.array(z.string()).default([]),
         images: z.array(z.string()).default([]),
         cover: z.string().optional(),
@@ -16,19 +17,8 @@ const projects = defineCollection({
         client: z.string().default("Own Project"),
         role: z.string().optional(),
         status: z
-            .enum(["active", "archived", "wip", "live", "draft", "pre-launch", "delivered"])
+            .enum(["active", "archived", "wip", "live", "draft", "pre-launch", "delivered", "demo"])
             .default("active"),
-        accent: z
-            .enum([
-                "lime",
-                "teal",
-                "cyan",
-                "green",
-                "magenta",
-                "orange",
-                "red",
-            ])
-            .default("teal"),
         links: z.record(z.string()).default({}),
         repo: z
             .object({

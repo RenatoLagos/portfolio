@@ -2,6 +2,7 @@
 id: pantra
 title: "Pantra — WhatsApp Booking Agent for Dental Clinics"
 summary: "Pre-launch WhatsApp booking agent for dental clinics, demoed to clinics. Built end to end as sole engineer on FastAPI, PostgreSQL, Redis and Celery. A Haiku classifier routes each message and a Sonnet tool-use loop, capped at 5 turns, calls 10 backend-validated tools, with human handoff. Postgres advisory locks prevent double booking; reminders are idempotent and timezone-correct."
+tagline: "WhatsApp booking agent for dental clinics. Pre-launch."
 stack:
   - Python
   - FastAPI
@@ -14,13 +15,12 @@ images:
   - /projects/pantra.webp
 cover: /projects/pantra.webp
 show: true
-order: 1
+order: 2
 date: 2025-01-01
 period: "2025 — present"
-client: "Pantra (Berlin)"
+client: "Pantra"
 role: "Founder, sole engineer"
 status: pre-launch
-accent: magenta
 links: {}
 ---
 

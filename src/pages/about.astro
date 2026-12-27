@@ -1,18 +1,18 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import MarathonAbout from "@components/MarathonAbout/index.astro";
-import MarathonExperience from "@components/MarathonExperience/index.astro";
-import MarathonSkills from "@components/MarathonSkills/index.astro";
+import AboutSection from "@components/About/index.astro";
+import Experience from "@components/Experience/index.astro";
+import Background from "@components/Background/index.astro";
 ---
 
 <Layout
     title="About — Renato Lagos"
-    description="Product engineer in Berlin with 5+ years of full-stack experience: React, Next.js, TypeScript, Python, FastAPI, PostgreSQL, AWS. Experience, education and skills."
+    description="Founder of Filón and AI engineer in Santiago, Chile. Experience at Itaú Bank, KPAZ and EY Chile, education and skills."
     activePath="/about"
 >
     <main>
-        <MarathonAbout showExperience={true} />
-        <MarathonExperience />
-        <MarathonSkills />
+        <AboutSection variant="page" />
+        <Experience />
+        <Background />
     </main>
 </Layout>

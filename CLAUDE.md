@@ -4,135 +4,31 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio website for Renato Lagos built with Astro, showcasing projects, skills, and contact information. The site uses a hybrid approach combining Astro for static pages with React components for interactive elements.
+Personal portfolio website for Renato Lagos, built with Astro 5 as a static site. Filón comes first.
 
 **Live Site**: https://porfolio-renatolagos-projects.vercel.app/
 
 ## Development Commands
 
 ```bash
-# Start development server
-npm run dev
-# or
-npm start
-
-# Build for production (includes type checking and sitemap generation)
-npm run build
-
-# Preview production build
-npm run preview
-
-# Run Astro commands directly
-npm run astro
+npm run dev      # development server (also: npm start)
+npm run build    # astro check + astro build (sitemap via @astrojs/sitemap)
+npm run preview  # serve the production build
 ```
 
 ## Architecture
 
-### Hybrid Rendering Strategy
+- **Pages** ([src/pages/](src/pages/)): `index`, `projects`, `about`, `contact`
+- **Components** ([src/components/](src/components/)): the live ones are `.astro` files: `SiteNav`, `Hero`, `Landscape`, `FilonSection`, `WorkList`, `ProjectList`, `About`, `Experience`, `Background`, `Contact`, `SiteFooter`. No client framework is hydrated; the only scripts are the mobile menu and "Copy email".
+- **Projects**: Markdown content collection in `src/content/projects/`, schema in `src/content.config.ts`
+- **Data** ([src/data/](src/data/)): contact details, experience and project helpers
+- **Styling**: `src/styles/{tokens,base}.css` plus scoped styles per component. Read [DESIGN.md](DESIGN.md) before changing the look.
+- **Assets**: `public/` (fonts, images, project covers, CV)
 
-The project uses Astro's island architecture with strategic hydration:
+### Legacy code
 
-- **Astro Pages** ([src/pages/](src/pages/)): Static pages (`index.astro`, `about.astro`, `contact.astro`, `projects.astro`)
-- **React Modules** ([src/modules/](src/modules/)): Interactive sections hydrated with client directives
-  - `client:load` - Hero, Header (immediate interactivity needed)
-  - `client:visible` - About, Projects, Contact, LogosSlider (lazy load on scroll)
-
-### File Structure
-
-```
-src/
-├── components/        # Reusable UI components (Button, Form, Navigation, etc.)
-├── modules/           # Page sections (Hero, About, Projects, Contact, Header, Footer)
-├── pages/             # Astro pages (routes)
-├── layouts/           # Layout wrapper (Layout.astro)
-├── static/
-│   ├── images/        # Images with index.tsx exporter
-│   ├── icons/         # SVG icons
-│   └── fonts/         # Roboto font files
-└── utils/             # Utilities (animations, theme toggle)
-```
+`src/modules/`, the `.tsx`/`styled.ts` components, `src/static/`, `src/utils/` and `src/styles/{colors,fonts,mediaQuery,normalize}` are an older React and Emotion version of the site. No page imports them.
 
 ### Path Aliases
 
-Configured in [tsconfig.json](tsconfig.json:8-16):
-
-```typescript
-@components/*  → src/components/*
-@modules/*     → src/modules/*
-@styles/*      → src/styles/*
-@layouts/*     → src/layouts/*
-@pages/*       → src/pages/*
-@static/*      → src/static/*
-@utils/*       → src/utils/*
-@data/*        → src/data/*
-```
-
-### Styling Architecture
-
-- **Emotion (CSS-in-JS)**: All components use styled-components pattern
-- **File Pattern**: Each module/component has `index.tsx` (logic) and `styled.ts` (styles)
-- **Global Styles**: Normalize CSS injected via `<Global>` in Layout.astro
-- **Theme System**: Light theme stored in localStorage, loaded via inline script in Layout.astro to prevent flash
-
-### Component Pattern
-
-Standard component structure:
-```
-ComponentName/
-├── index.tsx    # Component logic
-└── styled.ts    # Emotion styled components
-```
-
-Import pattern: `import * as S from "./styled"`
-
-### Images Management
-
-All images centrally exported from [src/static/images/index.tsx](src/static/images/index.tsx):
-
-- Custom `<Image>` component supports both local (`srcLocal`) and external (`src`) images
-- Local images referenced by key from `images` object
-- Supports Astro's ImageMetadata type for optimization
-
-### Projects Data
-
-Projects are defined in data files ([src/modules/Projects/data/](src/modules/Projects/data/)):
-- `HomepageData.ts` - Featured projects for homepage
-- `ProjectsData.ts` - All projects for projects page
-
-Each project includes: title, image, links, tech stack, date, client, and content.
-
-### Animations
-
-- **AOS (Animate On Scroll)**: Used via `FadeIn` utility component
-- **GSAP**: Available for complex animations
-- **Swiper**: Used in `LogosSlider` component for carousel
-
-### Build Process
-
-The build command chains three operations:
-1. `astro check` - TypeScript validation
-2. `astro build` - Static site generation
-3. `node sitemap.cjs` - Generates sitemap.xml in dist/
-
-Note: [sitemap.cjs](sitemap.cjs:10) currently has placeholder hostname "https://example.org" - update before deployment.
-
-## Key Considerations
-
-### React in Astro Context
-
-- React components must be explicitly hydrated with client directives
-- Use appropriate directive based on interactivity needs (load vs visible vs idle)
-- Forms and interactive elements require `client:load` or `client:visible`
-
-### TypeScript Configuration
-
-- Extends Astro's strict tsconfig
-- JSX configured for React (`react-jsx`, `jsxImportSource: react`)
-- Path aliases reduce relative import complexity
-
-### Performance Optimizations
-
-- Vite compression plugin enabled
-- Strategic component hydration (islands architecture)
-- WebP images for optimal loading
-- Static site generation for fast initial load
+Configured in [tsconfig.json](tsconfig.json): `@components/*`, `@modules/*`, `@styles/*`, `@layouts/*`, `@pages/*`, `@static/*`, `@utils/*`, `@data/*`.

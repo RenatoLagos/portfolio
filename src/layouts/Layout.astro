@@ -1,9 +1,8 @@
 ---
-import "../styles/marathon/tokens.css";
-import "../styles/marathon/base.css";
-import "../styles/marathon/components.css";
-import MarathonNav from "@components/MarathonNav/index.astro";
-import MarathonFooter from "@components/MarathonFooter/index.astro";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import SiteNav from "@components/SiteNav/index.astro";
+import SiteFooter from "@components/SiteFooter/index.astro";
 
 interface Props {
     title: string;
@@ -33,7 +32,7 @@ const ogImage = new URL("/og-image.png", Astro.site).href;
         />
 
         <meta name="color-scheme" content="dark only" />
-        <meta name="theme-color" content="#050607" />
+        <meta name="theme-color" content="#0e0e0e" />
 
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -42,7 +41,7 @@ const ogImage = new URL("/og-image.png", Astro.site).href;
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Renato Lagos, Product Engineer in Berlin" />
+        <meta property="og:image:alt" content="Renato Lagos, founder of Filón and AI engineer in Santiago" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
@@ -50,16 +49,14 @@ const ogImage = new URL("/og-image.png", Astro.site).href;
         <meta name="twitter:image" content={ogImage} />
         <title>{title}</title>
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
+        <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+        <script is:inline>
+            document.documentElement.classList.add("js");
+        </script>
     </head>
     <body>
-        <MarathonNav activePath={activePath} />
+        <SiteNav activePath={activePath} />
         <slot />
-        <MarathonFooter />
+        <SiteFooter />
     </body>
 </html>

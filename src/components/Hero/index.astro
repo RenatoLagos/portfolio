@@ -1,0 +1,50 @@
+---
+import { site } from "../../data/site";
+---
+
+<section class="shell hero">
+    <h1>
+        <span class="line">Founder of Filón. Building AI</span>{" "}
+        <span class="line"><span class="pixel">agents</span> for the mining industry.</span>
+    </h1>
+    <p class="secondary">
+        I'm Renato Lagos, an AI engineer in Santiago, Chile. Filón reads mining tender documents and drafts the proposal for an engineering firm to review.
+    </p>
+    <div class="actions">
+        <a class="btn btn-primary" href={site.filon} target="_blank" rel="noopener noreferrer">Visit Filón</a>
+        <a class="btn btn-secondary" href={site.cv} download={site.cvFileName}>Download CV</a>
+    </div>
+</section>
+
+<style>
+    .hero {
+        padding-top: clamp(32px, 3.4vw, 48px);
+        padding-bottom: clamp(48px, 4.4vw, 64px);
+    }
+
+    .line {
+        display: block;
+    }
+
+    .pixel {
+        font-family: var(--font-pixel);
+        letter-spacing: -0.02em;
+    }
+
+    p {
+        max-width: 38rem;
+        margin-top: 24px;
+        text-wrap: balance;
+    }
+
+    .actions {
+        margin-top: 32px;
+    }
+
+    /* Narrow screens cannot hold the two set lines, so the headline flows. */
+    @media (max-width: 600px) {
+        .line {
+            display: inline;
+        }
+    }
+</style>
