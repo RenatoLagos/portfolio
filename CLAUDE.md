@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal portfolio website for Renato Lagos, built with Astro 5 as a static site. Filón comes first.
 
-**Live Site**: https://porfolio-renatolagos-projects.vercel.app/
+**Live Site**: https://renatolagos.vercel.app/
 
 ## Development Commands
 

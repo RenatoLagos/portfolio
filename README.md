@@ -2,7 +2,7 @@
 
 Personal portfolio of Renato Lagos, founder of Filón and AI engineer in Santiago, Chile.
 
-Live: https://porfolio-renatolagos-projects.vercel.app
+Live: https://renatolagos.vercel.app
 
 ## Stack
 

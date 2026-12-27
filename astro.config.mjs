@@ -5,7 +5,7 @@ import CompressionPlugin from "vite-plugin-compression";
 
 // https://astro.build/config
 export default defineConfig({
-    site: "https://porfolio-renatolagos-projects.vercel.app",
+    site: "https://renatolagos.vercel.app",
     integrations: [react(), sitemap()],
     vite: {
         plugins: [CompressionPlugin()],
