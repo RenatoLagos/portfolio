@@ -16,10 +16,10 @@ export const Contact: FC = () => {
                             variant="background-text"
                             bgText="Phone"
                             boxAsLink={true}
-                            href="tel:+4915212917347"
+                            href="tel:+56962243260"
                             target="_blank"
                         >
-                            <h3>+49 1521 2917347</h3>
+                            <h3>+56 9 6224 3260</h3>
                             <p>
                                 Call me if you have any questions or want to
                                 work with me
